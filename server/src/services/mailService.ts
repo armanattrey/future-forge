@@ -7,6 +7,7 @@ import {
   GoogleEmailCheckResult,
   MailGatewayStatus
 } from '@edusync/shared';
+import { postgresService } from '../db/postgres';
 
 interface RuntimeMailConfig {
   smtpUser?: string;
@@ -63,7 +64,25 @@ export class MailService {
       // Ignore disk write failure in read-only test contexts
     }
 
+    if (postgresService.isConnected()) {
+      postgresService.saveStateSnapshot('mail_config', this.config).catch(console.error);
+    }
+
     return this.getStatus();
+  }
+
+  public async hydrateFromPostgres(): Promise<void> {
+    if (!postgresService.isConnected()) return;
+    const saved = await postgresService.loadStateSnapshot<RuntimeMailConfig>('mail_config');
+    if (saved) {
+      this.config = {
+        smtpUser: process.env.GMAIL_SMTP_USER || process.env.SMTP_USER || saved.smtpUser || this.config.smtpUser,
+        smtpPass: process.env.GMAIL_SMTP_PASS || process.env.SMTP_PASS || saved.smtpPass || this.config.smtpPass,
+        smtpHost: process.env.SMTP_HOST || saved.smtpHost || this.config.smtpHost || 'smtp.gmail.com',
+        smtpPort: Number(process.env.SMTP_PORT || saved.smtpPort || this.config.smtpPort || 465),
+        googleClientId: process.env.GOOGLE_CLIENT_ID || saved.googleClientId || this.config.googleClientId
+      };
+    }
   }
 
   public getStatus(): MailGatewayStatus {

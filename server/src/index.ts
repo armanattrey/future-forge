@@ -994,6 +994,7 @@ async function bootstrap() {
   // Connect to PostgreSQL and Redis
   await postgresService.init();
   await db.hydrateFromPostgres();
+  await mailService.hydrateFromPostgres();
   await redisService.init();
 
   server.listen(PORT, () => {
