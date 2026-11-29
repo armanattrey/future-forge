@@ -7,6 +7,9 @@
 type NetworkListener = (isOnline: boolean) => void;
 
 const BASE_URL = (import.meta as any).env?.BASE_URL || '/';
+const API_BASE_URL = String((import.meta as any).env?.VITE_API_BASE_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
 
 export class RealNetworkManager {
   private online: boolean = typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -27,6 +30,23 @@ export class RealNetworkManager {
 
   public isOnline(): boolean {
     return this.online;
+  }
+
+  public resolveApiUrl(url: string): string {
+    if (!url.startsWith('/api/')) return url;
+    if (API_BASE_URL) {
+      return `${API_BASE_URL}${url}`;
+    }
+    return `${BASE_URL}${url.slice(1)}`;
+  }
+
+  public getWebSocketUrl(): string {
+    if (API_BASE_URL) {
+      const wsBase = API_BASE_URL.replace(/^https:/i, 'wss:').replace(/^http:/i, 'ws:');
+      return `${wsBase}/ws`;
+    }
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${protocol}//${window.location.host}/ws`;
   }
 
   public subscribe(listener: NetworkListener): () => void {
@@ -58,7 +78,7 @@ export class RealNetworkManager {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 2500);
 
-      const healthUrl = `${BASE_URL}api/health`;
+      const healthUrl = this.resolveApiUrl('/api/health');
       const res = await fetch(healthUrl, {
         method: 'GET',
         cache: 'no-store',
@@ -91,8 +111,7 @@ export class RealNetworkManager {
     if (!this.online && !url.endsWith('/api/health')) {
       throw new Error('ERR_NETWORK_DISCONNECTED: Operating in offline mode.');
     }
-    const resolved = url.startsWith('/api/') ? `${BASE_URL}${url.slice(1)}` : url;
-    return window.fetch(resolved, options);
+    return window.fetch(this.resolveApiUrl(url), options);
   }
 }
 

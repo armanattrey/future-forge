@@ -115,8 +115,7 @@ export const GroupDocs: React.FC<GroupDocsProps> = ({ currentUser }) => {
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) return;
 
     try {
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${protocol}//${window.location.host}/ws`;
+      const wsUrl = networkManager.getWebSocketUrl();
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 

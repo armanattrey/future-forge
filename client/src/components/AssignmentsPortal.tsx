@@ -813,7 +813,7 @@ export function AssignmentsPortal({ currentUser }: AssignmentsPortalProps = {}) 
                               id: ref.hash,
                               title: ref.name,
                               type: ref.name.endsWith('.pdf') ? 'pdf' : ref.name.endsWith('.py') || ref.name.endsWith('.ts') ? 'code' : 'notes',
-                              url: `/api/files/${ref.hash}`,
+                              url: networkManager.resolveApiUrl(`/api/files/${ref.hash}`),
                               sizeBytes: ref.sizeBytes || 184320,
                               sha256Checksum: ref.hash,
                               pages: 3,
