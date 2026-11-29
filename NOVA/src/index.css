@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nova-bg: #07080b;
+  --nova-panel: #0e1016;
+  --nova-panel-header: rgba(20, 24, 34, 0.72);
+  --nova-border: #1e2330;
+  --nova-card: #131722;
+  --nova-text: #f1f5f9;
+  --nova-muted: #94a3b8;
+  --nova-input-bg: #090b10;
+}
+
+.theme-light {
+  --nova-bg: #f3f4f6;
+  --nova-panel: #ffffff;
+  --nova-panel-header: rgba(241, 245, 249, 0.9);
+  --nova-border: #d8dee9;
+  --nova-card: #f8fafc;
+  --nova-text: #0f172a;
+  --nova-muted: #475569;
+  --nova-input-bg: #f1f5f9;
+}
+
+@layer base {
+  body {
+    background-color: var(--nova-bg);
+    color: var(--nova-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, monospace;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.nova-surface {
+  background-color: var(--nova-bg);
+  color: var(--nova-text);
+}
+
+.nova-panel {
+  background: var(--nova-panel);
+  border: 1px solid var(--nova-border);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.theme-light .nova-panel {
+  box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.08);
+}
+
+.nova-panel-header {
+  border-bottom: 1px solid var(--nova-border);
+  background: var(--nova-panel-header);
+}
+
+.nova-card {
+  background: var(--nova-card);
+  border: 1px solid var(--nova-border);
+}
+
+.nova-input {
+  background: var(--nova-input-bg);
+  border: 1px solid var(--nova-border);
+  color: var(--nova-text);
+}
+
+/* Monochrome Light Mode overrides for Tailwind dark utility classes */
+.theme-light .text-slate-100,
+.theme-light .text-slate-200 {
+  color: #0f172a;
+}
+
+.theme-light .text-slate-300 {
+  color: #1e293b;
+}
+
+.theme-light .text-slate-400 {
+  color: #475569;
+}
+
+.theme-light .text-slate-500 {
+  color: #64748b;
+}
+
+.theme-light .bg-slate-950,
+.theme-light .bg-slate-950\/80,
+.theme-light .bg-slate-950\/70,
+.theme-light .bg-slate-900,
+.theme-light .bg-slate-900\/80,
+.theme-light .bg-slate-900\/60,
+.theme-light .bg-slate-900\/50,
+.theme-light .bg-slate-900\/40,
+.theme-light .bg-black\/95,
+.theme-light .bg-nova-bg {
+  background-color: #f1f5f9;
+}
+
+.theme-light .bg-slate-800,
+.theme-light .bg-slate-800\/90,
+.theme-light .bg-slate-800\/80 {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.theme-light .border-slate-800,
+.theme-light .border-slate-800\/80,
+.theme-light .border-slate-700,
+.theme-light .border-slate-700\/60 {
+  border-color: #cbd5e1;
+}

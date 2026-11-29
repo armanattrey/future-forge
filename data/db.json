@@ -1,0 +1,3302 @@
+{
+  "users": {
+    "admin-central": {
+      "id": "admin-central",
+      "name": "Central Administrator",
+      "email": "admin@edusync.edu",
+      "role": "admin",
+      "department": "Academic IT & Control Center",
+      "title": "Central Account",
+      "salt": "salt-admin-central",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "grading": true,
+        "createAssessments": true,
+        "diagnostics": true
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800000000,
+      "createdBy": "SYSTEM",
+      "passwordHash": "0e8dd3447abf1134c86fe7e15f29478b34d3896fb3e25c00dc16217d9b5a0230"
+    },
+    "faculty-nishant": {
+      "id": "faculty-nishant",
+      "name": "Prof. Nishant Singh",
+      "email": "n.singh@msot.org",
+      "role": "instructor",
+      "department": "Dept of CSE (DSA & Distributed Systems)",
+      "title": "Faculty of DSA",
+      "salt": "salt-faculty-nishant",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "grading": true,
+        "createAssessments": true,
+        "diagnostics": true
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800001000,
+      "createdBy": "admin-central",
+      "passwordHash": "a323d2a147a2171703f8a566825c4bcab3aaba6d7e60ed6664c5f9b93772d05b"
+    },
+    "faculty-deepika": {
+      "id": "faculty-deepika",
+      "name": "Prof. Deepika Bhansali",
+      "email": "d.bhansali@msot.org",
+      "role": "instructor",
+      "department": "Dept of CSE (Web Development)",
+      "title": "Faculty of Web Development",
+      "salt": "salt-faculty-deepika",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "grading": true,
+        "createAssessments": true,
+        "diagnostics": true
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800002000,
+      "createdBy": "admin-central",
+      "passwordHash": "0c47fab316b7e79c901560537613876d026327ec74d195bfa2355d919d526ddd"
+    },
+    "student-arman": {
+      "id": "student-arman",
+      "name": "Arman Sharma",
+      "email": "arman@msot.org",
+      "role": "student",
+      "batch": "BTECH 2026-30",
+      "salt": "salt-student-arman",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "diagnostics": false
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800003000,
+      "createdBy": "admin-central",
+      "passwordHash": "379daa833460131f6da85457ff7d2026f1cac9b4e557c9e9f7e97128a34a441a"
+    },
+    "student-priya": {
+      "id": "student-priya",
+      "name": "Priya Patel",
+      "email": "priya@msot.org",
+      "role": "student",
+      "batch": "BTECH 2026-30",
+      "salt": "salt-student-priya",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "diagnostics": false
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800004000,
+      "createdBy": "admin-central",
+      "passwordHash": "1a148e723c782639243175e8d9ce0239ce354f0689997cc7f6c35d02a22ca011"
+    },
+    "student-rohan": {
+      "id": "student-rohan",
+      "name": "Rohan Mehta",
+      "email": "rohan@msot.org",
+      "role": "student",
+      "batch": "BTECH 2026-30",
+      "salt": "salt-student-rohan",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "diagnostics": false
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800005000,
+      "createdBy": "admin-central",
+      "passwordHash": "0aaf1e161073a7bd37f497d097f3ab99c3d0c87681b6754bb53f2f6d120aa2cd"
+    },
+    "student-ananya": {
+      "id": "student-ananya",
+      "name": "Ananya Gupta",
+      "email": "ananya@msot.org",
+      "role": "student",
+      "batch": "BTECH 2026-30",
+      "salt": "salt-student-ananya",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "diagnostics": false
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800006000,
+      "createdBy": "admin-central",
+      "passwordHash": "89ecf8dbd05e3d7ec3fc228911c4cfde45d4943ec991989d6a6a1e3db91cbdf5"
+    },
+    "student-siddharth": {
+      "id": "student-siddharth",
+      "name": "Siddharth Verma",
+      "email": "siddharth@msot.org",
+      "role": "student",
+      "batch": "BTECH 2026-30",
+      "salt": "salt-student-siddharth",
+      "active": true,
+      "permissions": {
+        "curriculum": true,
+        "assignments": true,
+        "docs": true,
+        "exams": true,
+        "diagnostics": false
+      },
+      "accessibility": {
+        "highContrast": false,
+        "largeText": false,
+        "extraExamTimePercent": 0,
+        "screenReaderHints": false
+      },
+      "createdAt": 1794800007000,
+      "createdBy": "admin-central",
+      "passwordHash": "04a9d31dde4586b8a38d2b536b773cfe3fc1030ba7e75a665e1e110cac8c476d"
+    }
+  },
+  "lessons": [
+    {
+      "id": "lesson-101",
+      "moduleId": "mod-1",
+      "moduleTitle": "Module 1: Distributed Foundations",
+      "title": "Logical Time, Lamport Timestamps & Vector Clocks",
+      "description": "Master causal ordering in distributed systems without relying on synchronized physical wall clocks.",
+      "estimatedMinutes": 25,
+      "checksum": "1e8fd1d262c3a01d4022f517a85117cd0a08f39c2812186132d8251ddf92e43e",
+      "offlineAvailable": true,
+      "lastUpdated": "2026-11-16T12:00:00Z",
+      "resources": [
+        {
+          "id": "res-1",
+          "title": "Lamport Timestamps Specification Sheet (PDF)",
+          "type": "pdf",
+          "url": "/resources/lamport_spec.pdf",
+          "sizeBytes": 248000,
+          "sha256Checksum": "e32b200ee9364c1475f0fefaaa55fa51234702aadf0c89b1fbd965ceb2e2d769",
+          "pages": 3,
+          "content": "# Leslie Lamport: Time, Clocks, and the Ordering of Events in a Distributed System\n\n**Standard Technical Specification & Academic Reference**\n*Mirai School of Technology • Distributed Systems Research Series*\n\n## 1. Abstract\nThe concept of one event happening before another in a distributed system is examined, and is shown to define a partial ordering of the events. A distributed algorithm is presented for synchronizing a system of logical clocks which can be used to totally order the events.\n\n## 2. The Partial Ordering\nA distributed system consists of a collection of distinct processes which are spatially separated, and which communicate with one another by exchanging messages. A system is distributed if the message transmission delay is not negligible compared to the time between events in a single process.\n\nWe define the **\"happened before\"** relation (denoted by $\\to$) on the set of events of a system:\n1. If $a$ and $b$ are events in the same process, and $a$ comes before $b$, then $a \\to b$.\n2. If $a$ is the sending of a message by one process and $b$ is its receipt by another process, then $a \\to b$.\n3. If $a \\to b$ and $b \\to c$ then $a \\to c$.\n\nTwo distinct events $a$ and $b$ are said to be **concurrent** ($a \\parallel b$) if neither $a \\to b$ nor $b \\to a$.\n\n## 3. Logical Clocks Condition\nWe define a clock $C_i$ for each process $P_i$ to be a function which assigns a number $C_i(a)$ to any event $a$ in that process.\n\n**Clock Condition:** For any events $a, b$:\n$$\\text{if } a \\to b \\implies C(a) < C(b)$$\n\nTo satisfy this condition:\n- **Rule 1 (IR1):** Each process $P_i$ increments $C_i$ between any two successive events:\n  $$C_i = C_i + 1$$\n- **Rule 2 (IR2):** If event $a$ is the sending of a message $m$ with timestamp $T_m = C_i(a)$, then the receiving process $P_j$ upon receiving $m$ sets:\n  $$C_j = \\max(C_j, T_m) + 1$$\n\n## 4. Implementation Notes for Disconnected Replicas\nIn offline environments where student devices make mutations while isolated, each edit is tagged with its local logical clock. When reconnected, events are partially ordered without requiring synchronized physical clocks."
+        },
+        {
+          "id": "res-2",
+          "title": "Vector Clock Matrix Algorithm (Python Code)",
+          "type": "code",
+          "url": "/resources/vector_clock.py",
+          "sizeBytes": 14500,
+          "sha256Checksum": "015c656b03dd16bf64666abe5811b24b865d0b41a1a04e50967db4f1d4750aa4",
+          "content": "\"\"\"\nVector Clock Implementation for Distributed Systems\nMirai School of Technology • CS-302 Distributed Systems Lab\n\"\"\"\nfrom typing import List, Dict, Optional\n\nclass VectorClock:\n    def __init__(self, process_id: str, num_nodes: int = 3):\n        self.process_id = process_id\n        self.clock: Dict[str, int] = {f\"node_{i}\": 0 for i in range(num_nodes)}\n        if process_id not in self.clock:\n            self.clock[process_id] = 0\n\n    def local_event(self) -> Dict[str, int]:\n        \"\"\"Advance local logical clock on mutation.\"\"\"\n        self.clock[self.process_id] += 1\n        return dict(self.clock)\n\n    def send_message(self) -> Dict[str, int]:\n        \"\"\"Increment local clock and attach timestamp vector to message.\"\"\"\n        self.clock[self.process_id] += 1\n        return dict(self.clock)\n\n    def receive_message(self, remote_vector: Dict[str, int]) -> Dict[str, int]:\n        \"\"\"Merge incoming vector clock using pairwise maximum.\"\"\"\n        for node_id, remote_val in remote_vector.items():\n            current_val = self.clock.get(node_id, 0)\n            self.clock[node_id] = max(current_val, remote_val)\n        self.clock[self.process_id] += 1\n        return dict(self.clock)\n\n    @staticmethod\n    def compare(v1: Dict[str, int], v2: Dict[str, int]) -> str:\n        \"\"\"Returns: 'BEFORE', 'AFTER', 'EQUAL', or 'CONCURRENT'.\"\"\"\n        less = False\n        greater = False\n        all_keys = set(v1.keys()).union(set(v2.keys()))\n        for k in all_keys:\n            c1 = v1.get(k, 0)\n            c2 = v2.get(k, 0)\n            if c1 < c2:\n                less = True\n            elif c1 > c2:\n                greater = True\n        \n        if less and not greater:\n            return \"BEFORE\"\n        elif greater and not less:\n            return \"AFTER\"\n        elif not less and not greater:\n            return \"EQUAL\"\n        return \"CONCURRENT\"\n\n# Example Unit Tests\nif __name__ == \"__main__\":\n    node_a = VectorClock(\"node_0\")\n    node_b = VectorClock(\"node_1\")\n    \n    # Event on node A\n    node_a.local_event()\n    msg = node_a.send_message()\n    \n    # Node B receives message from Node A\n    node_b.receive_message(msg)\n    \n    assert VectorClock.compare(msg, node_b.clock) == \"BEFORE\"\n    print(\"Vector clock comparison verified successfully!\")\n"
+        }
+      ],
+      "contentMarkdown": "## 1. Physical Time vs Logical Time\n\nIn distributed educational environments where student devices intermittently disconnect from the internet, physical clock time cannot be trusted. Clock drift, NTP synchronization delays, leap seconds, and network latency prevent nodes from agreeing on a physical event order.\n\n---\n\n## 2. The Happened-Before Relation (a → b)\n\nLeslie Lamport formulated the fundamental causal ordering rules:\n\n- **Local Sequencing:** If event $a$ and event $b$ occur within the same local node and $a$ occurs prior to $b$, then $a \\to b$.\n- **Message Causality:** If event $a$ is the sending of a message and event $b$ is the arrival of that message, then $a \\to b$.\n- **Transitivity:** If $a \\to b$ and $b \\to c$, then $a \\to c$.\n\nIf neither $a \\to b$ nor $b \\to a$ holds, then $a$ and $b$ are mathematically **concurrent** ($a \\parallel b$).\n\n---\n\n## 3. Vector Clocks Algorithm\n\nFor a system of $N$ participating nodes, each node $i$ maintains a clock vector $V_i$ of length $N$:\n\n1. **Local Mutation:** On node $i$, advance local clock:\n   $$V_i[i] = V_i[i] + 1$$\n2. **Message Attachment:** When sending message $m$, node $i$ includes its vector $V_i$.\n3. **Reconciliation on Receipt:** Upon receiving vector $V_{msg}$:\n   $$V_i[k] = \\max(V_i[k], V_{msg}[k]) \\quad \\forall k$$\n   $$V_i[i] = V_i[i] + 1$$\n\n---\n\n## 4. Offline Implication for Collaborative Learning\n\nWhen two students edit shared course documents while offline, their vector clocks are **concurrent** ($V_A \\parallel V_B$). Because neither edit causally precedes the other, a traditional database write would overwrite one with Last-Write-Wins. EduSync avoids this through Conflict-Free Replicated Data Types (CRDTs)."
+    },
+    {
+      "id": "lesson-102",
+      "moduleId": "mod-1",
+      "moduleTitle": "Module 1: Distributed Foundations",
+      "title": "Conflict-Free Replicated Data Types (CRDTs)",
+      "description": "Explore state-based (CvRDT) and operation-based (CmRDT) structures that guarantee Strong Eventual Consistency.",
+      "estimatedMinutes": 30,
+      "checksum": "e6f8a315e5a59ced10b93c930d5ebcb587ca00768fa2a51cec75fdb4c5a62745",
+      "offlineAvailable": true,
+      "lastUpdated": "2026-11-16T12:00:00Z",
+      "resources": [
+        {
+          "id": "res-3",
+          "title": "RGA Tree Linearization Flowchart & Specification (PDF)",
+          "type": "pdf",
+          "url": "/resources/crdt_rga.pdf",
+          "sizeBytes": 512000,
+          "sha256Checksum": "f8c1ea5c22910cf83e8c4d4f685c5c2e1aed514b3d7d6b2904cbb043876265a7",
+          "pages": 2,
+          "content": "# Replicated Growable Array (RGA) Sequence CRDT\n\n**Conflict-Free Replicated Data Type for Collaborative Offline Text**\n\n## 1. Overview\nThe Replicated Growable Array (RGA) is an operation-based sequence CRDT that guarantees **Strong Eventual Consistency (SEC)** across distributed replicas with zero central coordination.\n\n## 2. Node Data Structure\nEach character or block is an immutable node:\n- **id:** Formatted as `client@clock` (e.g. `studentA@4`)\n- **lamport:** Logical timestamp integer\n- **client:** Unique client identifier\n- **parent:** Pointer to the causal predecessor node (`null` for root)\n- **value:** The character or block string payload\n- **tombstone:** Boolean flag indicating whether the character is soft-deleted\n\n## 3. Sibling Tie-Breaking Protocol\nWhen two concurrent offline edits share the same parent node:\n1. Compare Lamport Timestamps: The node with the higher Lamport clock is ordered first.\n2. If Lamport clocks are equal, compare Client Identifiers lexicographically.\n3. This total ordering ensures every offline replica arrives at identical visible text upon synchronization.\n\n## 4. Tombstone Deletion Guarantee\nWhen a student deletes text offline, the node's `tombstone` flag is marked `true`. The node remains in the causal DAG tree to anchor other students' concurrent edits, preventing broken pointer exceptions."
+        }
+      ],
+      "contentMarkdown": "## 1. Why Traditional Sync Destroys Student Work\n\nTraditional web applications rely on pessimistic locking (impossible while offline) or destructive **Last-Write-Wins (LWW)**.\n\n> **Scenario:** Student 1 spends 45 minutes offline drafting an algorithm. Student 2 corrects a minor punctuation typo on another line. When both reconnect, the second submission overwrites the file—silently deleting 45 minutes of student work!\n\n---\n\n## 2. Strong Eventual Consistency (SEC)\n\nCRDTs satisfy three essential algebraic properties:\n\n- **Commutativity:** Operations can arrive in any order:\n  $$\\text{Merge}(A, B) = \\text{Merge}(B, A)$$\n- **Associativity:** Partition merges are order-independent:\n  $$(A + B) + C = A + (B + C)$$\n- **Idempotence:** Replaying network retries produces zero side-effects:\n  $$\\text{Apply}(op) + \\text{Apply}(op) = \\text{Apply}(op)$$\n\n---\n\n## 3. Replicated Growable Array (RGA) Implementation\n\nEduSync linearizes document sequences using an RGA causal tree:\n\n- Every character or block is an immutable node:\n  $$\\text{Node} = \\langle \\text{id: client@clock},\\, \\text{lamport},\\, \\text{parent},\\, \\text{value},\\, \\text{tombstone} \\rangle$$\n- Deterministic total ordering: Higher Lamport clock wins; on tie, lexicographical client ID breaks the tie.\n- Deletions set `tombstone = true` without destroying causal predecessor links."
+    },
+    {
+      "id": "lesson-103",
+      "moduleId": "mod-2",
+      "moduleTitle": "Module 2: Resilient Client Architectures",
+      "title": "The Outbox Pattern, IndexedDB & Idempotent Sync",
+      "description": "Designing rock-solid client architectures that survive airplane mode, flaky 2G, and sudden device restarts.",
+      "estimatedMinutes": 20,
+      "checksum": "0ebaff10e34524e39697b383350e13589ae7f1130f0acbb6b23ccbb3ecd78af6",
+      "offlineAvailable": true,
+      "lastUpdated": "2026-11-16T12:00:00Z",
+      "resources": [],
+      "contentMarkdown": "## 1. The Offline-First Storage Contract\n\nIn an offline-first learning system, network connectivity is treated as an opportunistic enhancement, not a prerequisite.\n\n1. **Local Write First:** Every user action (exam answers, document edits) commits to **IndexedDB** before acknowledging the UI.\n2. **Durable Outbox Queue:** Mutations enter an outbox queue with status `QUEUED`.\n3. **Automatic Background Sync:** As soon as connectivity is detected, the outbox flushes automatically.\n\n---\n\n## 2. Idempotency Keys (UUIDv7 + Hash)\n\nNetwork flakiness causes dropped response packets even when a request successfully reached the server. To avoid duplicate grading:\n\n- The client generates an immutable **Idempotency Key**:\n  $$\\text{IDEMP}-\\text{studentId}-\\text{examId}-\\text{timestamp}$$\n- If a reconnecting client retransmits the submission, the server recognizes the key, suppresses duplicate writes, and serves the original receipt.\n\n---\n\n## 3. Cryptographic Tamper-Evidence\n\nTo prevent offline students from altering exams post-deadline:\n$$H_i = \\text{SHA-256}(H_{i-1} \\parallel \\text{index} \\parallel \\text{answers} \\parallel \\text{timestamp})$$\nEvery submission generates a verifiable digital receipt stored in an immutable audit ledger."
+    }
+  ],
+  "exams": [
+    {
+      "id": "exam-final-2026",
+      "title": "CS-402: Distributed Systems & Algorithmic Engineering",
+      "subject": "Computer Science & Engineering",
+      "durationMinutes": 15,
+      "totalMarks": 30,
+      "instructions": [
+        "This examination runs 100% offline using EduSync Local Engine.",
+        "All answers are locally persisted to IndexedDB with automatic integrity seals.",
+        "Tab switches, window focus loss, and developer console events are logged into the tamper-proof proctor chain.",
+        "Upon reconnection, your submission will sync idempotently with zero duplicate submission risk."
+      ],
+      "checksum": "a36f1fcb8fb75f0628e71ee2dd4ad0655c5aa091e2d7d268d3ff91e64c2deab7",
+      "isLocked": false,
+      "version": 1,
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "In a distributed system, why is physical clock synchronization (e.g., NTP) insufficient for establishing causal event order across disconnected mobile devices?",
+          "type": "multiple_choice",
+          "options": [
+            "NTP packets are too large for mobile bandwidth.",
+            "Clock drift, network latency jitter, and leap seconds prevent a reliable total causal ordering without logical clocks.",
+            "Mobile devices lack internal hardware oscillators.",
+            "TCP protocol prevents timestamp inspection."
+          ],
+          "correctOptionIndex": 1,
+          "marks": 5
+        },
+        {
+          "id": "q2",
+          "prompt": "Consider two concurrent offline edits on an educational document. Edit A has Lamport clock 4, Client ID \"Student_A\". Edit B has Lamport clock 4, Client ID \"Student_B\". How does EduSync RGA CRDT guarantee deterministic total ordering without a central server?",
+          "type": "multiple_choice",
+          "options": [
+            "It drops Edit B silently (First-Write-Wins).",
+            "It prompts both students to manually resolve the diff with git merge conflicts.",
+            "It applies a deterministic tie-breaker (comparing Lamport clock first, then lexicographical client ID), ensuring identical order on all replicas.",
+            "It randomizes the order on each device."
+          ],
+          "correctOptionIndex": 2,
+          "marks": 5
+        },
+        {
+          "id": "q3",
+          "prompt": "Which mathematical properties must a Conflict-Free Replicated Data Type (CRDT) merge operation satisfy to guarantee Strong Eventual Consistency (SEC)?",
+          "type": "multiple_choice",
+          "options": [
+            "Linearity, Homogeneity, and Differentiability.",
+            "Commutativity (A + B = B + A), Associativity ((A + B) + C = A + (B + C)), and Idempotence (A + A = A).",
+            "Transitivity, Symmetry, and Reflexivity only.",
+            "Asynchrony and Zero-Knowledge proofs."
+          ],
+          "correctOptionIndex": 1,
+          "marks": 5
+        },
+        {
+          "id": "q4",
+          "prompt": "Explain the mechanism of the Outbox Pattern and Idempotency Keys in preventing duplicate assignment submissions when an offline student reconnects on a flaky network connection.",
+          "type": "short_answer",
+          "marks": 15
+        }
+      ]
+    },
+    {
+      "id": "prac-101",
+      "title": "Practice Test: Distributed Consensus & Fault Tolerance",
+      "subject": "Computer Science (Self-Paced Practice)",
+      "durationMinutes": 20,
+      "totalMarks": 20,
+      "instructions": [
+        "Self-paced practice assessment: Take anytime to benchmark your understanding.",
+        "No kiosk lockdown or keyboard seizure enforced.",
+        "Instant grading and explanatory answer feedback available upon completion."
+      ],
+      "checksum": "b9eaad1b08569f921fed8d6a99ea42dab12257b1b1fa830f7bd3e3a57b515881",
+      "isLocked": false,
+      "isPractice": true,
+      "passingMarks": 10,
+      "version": 1,
+      "questions": [
+        {
+          "id": "pq1",
+          "prompt": "In Content-Addressed Storage (CAS), what serves as the unique identifier for a file payload?",
+          "type": "multiple_choice",
+          "options": [
+            "The hierarchical Unix folder path (/var/data/...)",
+            "The cryptographic SHA-256 hash of its byte content",
+            "A sequentially incrementing auto-increment integer ID",
+            "The client IP address and port number"
+          ],
+          "correctOptionIndex": 1,
+          "marks": 5
+        },
+        {
+          "id": "pq2",
+          "prompt": "What time complexity does a binary Merkle Tree provide for detecting differential changes between two replicas of size N?",
+          "type": "multiple_choice",
+          "options": [
+            "O(N^2)",
+            "O(N)",
+            "O(log N)",
+            "O(1) in all cases"
+          ],
+          "correctOptionIndex": 2,
+          "marks": 5
+        },
+        {
+          "id": "pq3",
+          "prompt": "Why do sequence CRDTs like RGA use tombstones instead of immediately deleting nodes from memory?",
+          "type": "multiple_choice",
+          "options": [
+            "To increase memory consumption deliberately.",
+            "To serve as causal parent anchors for concurrent offline edits arriving later from peers.",
+            "Because JavaScript arrays cannot resize dynamically.",
+            "Tombstones are required by the HTTP 1.1 specification."
+          ],
+          "correctOptionIndex": 1,
+          "marks": 5
+        },
+        {
+          "id": "pq4",
+          "prompt": "What is the role of an Idempotency Key in an offline-first learning system?",
+          "type": "multiple_choice",
+          "options": [
+            "Encrypts student passwords in transit.",
+            "Ensures that retried submissions over flaky networks execute at most once on the server.",
+            "Speeds up GPU shader rendering.",
+            "Allocates memory buffers in WebAssembly."
+          ],
+          "correctOptionIndex": 1,
+          "marks": 5
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "id": "asgn-1795748091057",
+      "courseCode": "CS-402",
+      "courseTitle": "Distributed Systems & Web Architecture",
+      "title": "Distributed Consensus Exercise",
+      "description": "Complete the designated lab assignment.",
+      "dueDate": "2026-12-10T23:59:59Z",
+      "totalMarks": 100,
+      "instructions": [
+        "Submit tested solution with comments."
+      ],
+      "starterCode": "// Write solution here\n",
+      "starterFilename": "solution.ts",
+      "referenceFiles": [],
+      "version": 2,
+      "checksum": "75a76cb8310ef0ad6b76c90369d2463b5ce63eeea2b1f3117a4ce8f0a3693d93"
+    },
+    {
+      "id": "asgn-101",
+      "courseCode": "CS-302",
+      "courseTitle": "Distributed Systems & Cloud Computing",
+      "title": "Assignment 1: Distributed Vector Clocks & CRDT Sequence Reconciliation",
+      "description": "Implement a causal tree / RGA sequence CRDT capable of offline concurrent edits across two disconnected student nodes. Your code must guarantee commutativity and convergence upon reconnection.",
+      "dueDate": "2026-11-20T23:59:59Z",
+      "totalMarks": 100,
+      "instructions": [
+        "Download or inspect the starter TypeScript module crdt_reconcile.ts.",
+        "Implement the merge function satisfying Commutativity, Associativity, and Idempotence.",
+        "Generate a SHA-256 CAS hash for your solution code and submit before cutoff.",
+        "Offline submission is fully supported: work disconnected, submit, and your cryptographic receipt will sync automatically when reconnected."
+      ],
+      "starterFilename": "crdt_reconcile.ts",
+      "starterCode": "/**\n * EduSync Distributed Systems Lab: RGA CRDT Implementation\n * Evaluated by: Prof. Nishant Singh & Deepika Bhansali\n */\n\nexport interface CRDTNode {\n  id: string; // client@clock\n  lamport: number;\n  client: string;\n  parent: string | null;\n  value: string;\n  tombstone: boolean;\n}\n\nexport function reconcileNodes(localNodes: CRDTNode[], remoteNodes: CRDTNode[]): CRDTNode[] {\n  // TODO: Implement deterministic tie-breaking by Lamport clock and Client ID\n  const map = new Map<string, CRDTNode>();\n  for (const n of localNodes) map.set(n.id, n);\n  for (const n of remoteNodes) {\n    if (!map.has(n.id)) {\n      map.set(n.id, n);\n    }\n  }\n  return Array.from(map.values()).sort((a, b) => {\n    if (a.lamport !== b.lamport) return a.lamport - b.lamport;\n    return a.client.localeCompare(b.client);\n  });\n}\n",
+      "referenceFiles": [
+        {
+          "hash": "948dd876f55ff586469500a48f935b95387a8eeeb2eab0aafbc00a2cee86b3cf",
+          "name": "RGA_CRDT_Specification.pdf",
+          "mimeType": "application/pdf",
+          "sizeBytes": 64,
+          "uploadedAt": 1794853860747,
+          "authorId": "faculty-nishant",
+          "dataUri": "data:application/pdf;utf8,Replicated%20Growable%20Array%20(RGA)%20Formal%20Specification%20for%20EduSync"
+        }
+      ],
+      "version": 1,
+      "checksum": "fc6b70a1cbede4241b350f53e8a6c730e2ab9532d00bab99032229928d008be0"
+    },
+    {
+      "id": "asgn-102",
+      "courseCode": "CS-301",
+      "courseTitle": "Data Structures & Algorithms",
+      "title": "Assignment 2: Content-Addressed Storage (CAS) & Merkle Diff Trees",
+      "description": "Design an O(log N) Merkle Tree comparison algorithm that rapidly detects modified chunks between an offline client cache and a central repository without transferring redundant data.",
+      "dueDate": "2026-11-22T23:59:59Z",
+      "totalMarks": 100,
+      "instructions": [
+        "Compute deterministic SHA-256 digests for each leaf data block.",
+        "Form pairwise binary parent hashes up to the single Merkle Root.",
+        "Write a differential sync function that compares tree levels and returns only differing subtrees."
+      ],
+      "starterFilename": "merkle_sync.py",
+      "starterCode": "import hashlib\n\ndef sha256_hex(data: str) -> str:\n    return hashlib.sha256(data.encode('utf-8')).hexdigest()\n\ndef build_merkle_tree(chunks):\n    \"\"\"Builds a binary Merkle tree over list of data string chunks\"\"\"\n    current_level = [sha256_hex(c) for c in chunks]\n    while len(current_level) > 1:\n        next_level = []\n        for i in range(0, len(current_level), 2):\n            left = current_level[i]\n            right = current_level[i + 1] if i + 1 < len(current_level) else left\n            next_level.append(sha256_hex(left + right))\n        current_level = next_level\n    return current_level[0] if current_level else \"\"\n",
+      "referenceFiles": [
+        {
+          "hash": "9b90963cf3922f187d56bfeff07020039335daa4c1e57e1758390806a57095bd",
+          "name": "Merkle_DAG_Overview.txt",
+          "mimeType": "text/plain",
+          "sizeBytes": 70,
+          "uploadedAt": 1794853860747,
+          "authorId": "faculty-nishant",
+          "dataUri": "data:text/plain;utf8,Merkle%20Directed%20Acyclic%20Graph%20properties%20for%20Content%20Addressed%20Storage"
+        }
+      ],
+      "version": 1,
+      "checksum": "6afcfda64943b63ca476388258d3dd8961d7e6ee02741f7e7dccebaa98cd8ac8"
+    },
+    {
+      "id": "asgn-103",
+      "courseCode": "CS-204",
+      "courseTitle": "Advanced Web Development",
+      "title": "Assignment 3: Offline-First Background Sync Queue & Idempotent Ledger",
+      "description": "Construct a durable IndexedDB Outbox queue with exponential backoff and UUIDv7 idempotency keys to eliminate duplicate submission on flaky networks.",
+      "dueDate": "2026-11-25T23:59:59Z",
+      "totalMarks": 100,
+      "instructions": [
+        "Persist uncommitted student actions into local browser IndexedDB.",
+        "Implement an exponential backoff loop with jitter (1s, 2s, 4s, 8s).",
+        "Ensure duplicate network transmissions return the existing receipt without duplicate state mutation."
+      ],
+      "starterFilename": "sync_queue.ts",
+      "starterCode": "export class DurableOutboxQueue {\n  private queue: any[] = [];\n\n  enqueue(item: any): void {\n    this.queue.push(item);\n  }\n\n  async processWithBackoff(retryCount: number): Promise<boolean> {\n    const delay = Math.min(1000 * Math.pow(2, retryCount), 16000);\n    console.log(`Waiting ${delay}ms before retry...`);\n    return true;\n  }\n}\n",
+      "referenceFiles": [],
+      "version": 1,
+      "checksum": "9fb882ce8039de73b8123c28e02718bfd216a4ed76665ffb9824202a3d4bfc26"
+    }
+  ],
+  "submissions": {
+    "exam-sub-priya-final": {
+      "id": "exam-sub-priya-final",
+      "examId": "exam-final-2026",
+      "studentId": "student-priya",
+      "studentName": "Priya Patel",
+      "idempotencyKey": "seed-exam-priya-final",
+      "startedAt": 1795745369066,
+      "submittedAt": 1795746169066,
+      "answers": {
+        "q1": 1,
+        "q2": 2,
+        "q3": 1,
+        "q4": "The Outbox pattern commits mutations to IndexedDB locally before transmission and tags each request with a UUIDv7 idempotency key so retries never create duplicate database rows."
+      },
+      "proctorEvents": [],
+      "clientSignature": "1135ef9c05ed90ba56f818b10e64a85f5b92322ae9befebccf92d8bbbc4d9f1d",
+      "serverReceiptId": "RCPT-EXAM-PRIYA01",
+      "status": "ACCEPTED",
+      "score": 29,
+      "totalMarks": 30,
+      "gradedAt": 1795748969066,
+      "gradedBy": "Prof. Nishant Singh",
+      "gradeFeedback": "Comprehensive explanation of idempotency keys.",
+      "integrityProof": {
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "payloadHash": "44bcff24eb6751fdcc80626affe0ad38e91deadf89b4c1df821055688b96aa47",
+        "chainHash": "9301ee6ae8ca3056ae9492373e5a40f98148ef64c8d0833c934ebcc6568986b5"
+      }
+    },
+    "exam-sub-ananya-final": {
+      "id": "exam-sub-ananya-final",
+      "examId": "exam-final-2026",
+      "studentId": "student-ananya",
+      "studentName": "Ananya Gupta",
+      "idempotencyKey": "seed-exam-ananya-final",
+      "startedAt": 1795745569066,
+      "submittedAt": 1795746469066,
+      "answers": {
+        "q1": 1,
+        "q2": 2,
+        "q3": 1,
+        "q4": "Offline mutations enter an IndexedDB outbox queue with exponential backoff retries; the server stores processed idempotency keys in Redis SETNX."
+      },
+      "proctorEvents": [
+        {
+          "timestamp": 1795746069066,
+          "type": "TAB_BLUR",
+          "details": "Notification popup focus loss (1.2s)",
+          "eventHash": "b0c82a3ade3497964cb8034be915da179459287823d92b5717e6d642784c50e6"
+        }
+      ],
+      "clientSignature": "bfff8c7351d293cdea2576e69bcb67c9f5b5ad08c1edced2c71609d7fb3307f3",
+      "serverReceiptId": "RCPT-EXAM-ANANYA01",
+      "status": "ACCEPTED",
+      "score": 27,
+      "totalMarks": 30,
+      "gradedAt": 1795749369066,
+      "gradedBy": "Prof. Nishant Singh",
+      "integrityProof": {
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "payloadHash": "b11c8e067932c3330692cee623bc8eafeb3948c670e3492591c1fdbe322b5cae",
+        "chainHash": "c45dcaed99882ef58434a9b74ec964babbabfcb97d30a7f214aa3520488b334d"
+      }
+    },
+    "exam-sub-rohan-prac": {
+      "id": "exam-sub-rohan-prac",
+      "examId": "prac-101",
+      "studentId": "student-rohan",
+      "studentName": "Rohan Mehta",
+      "idempotencyKey": "seed-exam-rohan-prac",
+      "startedAt": 1795748969066,
+      "submittedAt": 1795749669066,
+      "answers": {
+        "pq1": 1,
+        "pq2": 2,
+        "pq3": 1,
+        "pq4": 0
+      },
+      "proctorEvents": [],
+      "clientSignature": "89eb34e5916c00280a280bee356f2a00574cac1689c98c673bb492c452c628db",
+      "serverReceiptId": "RCPT-PRAC-ROHAN01",
+      "status": "ACCEPTED",
+      "score": 15,
+      "totalMarks": 20,
+      "integrityProof": {
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "payloadHash": "175fe25e87635a040e8e2177232def9001bf05d757cee3848ecc112006426091",
+        "chainHash": "25049f8f42f43c8ec89df3336348e0ab2e498b9330860b241ac6ae4e601b341d"
+      }
+    },
+    "sub-prac-101-1795753176842": {
+      "id": "sub-prac-101-1795753176842",
+      "examId": "prac-101",
+      "studentId": "student-arman",
+      "studentName": "Arman Sharma",
+      "idempotencyKey": "idemp-prac-101-student-arman-1795753176842",
+      "startedAt": 1795753170842,
+      "submittedAt": 1795753176842,
+      "answers": {},
+      "proctorEvents": [
+        {
+          "timestamp": 1795753170515,
+          "type": "OFFLINE_MODE_ACTIVE",
+          "details": "Student initiated self-paced offline practice session.",
+          "eventHash": "c46123bef0d16f78ffde83ce7975f39e809a7ebbdd23f35e002ecf4ecae94195"
+        }
+      ],
+      "clientSignature": "24d7c5693c8b164eff4f8fb0c9b80413f16ebc687934ab8cc7d0dd007348c5c3",
+      "status": "ACCEPTED",
+      "score": 20,
+      "totalMarks": 20,
+      "integrityProof": {
+        "prevHash": "4d242e62e637f8f5c1c1f3e8faa4df267bf304eb89efe9439490d06d250d0862",
+        "payloadHash": "34e5a01a3140d7cbe4630b8ee4a0133d9c533ca82ebf06a1bea55de0561b5be0",
+        "chainHash": "543d57e2ce1dee3ff1dc56b653b011cb74e613cbf9fb10231414541a8be3cc0b"
+      },
+      "serverReceiptId": "RCPT-prac-101-1795753176864-D494EA4B",
+      "gradeFeedback": "work on practice more",
+      "gradedAt": 1795753251482,
+      "gradedBy": "Prof. Deepika Bhansali"
+    }
+  },
+  "assignmentSubmissions": {
+    "sub-curl-1": {
+      "id": "sub-curl-1",
+      "assignmentId": "asgn-101",
+      "studentId": "student-arman",
+      "studentName": "Arman Sharma",
+      "idempotencyKey": "key-test-asgn-1",
+      "submittedAt": 1794853880000,
+      "solutionText": "RGA CRDT implemented with Lamport clock comparison.",
+      "solutionCode": "export function solve() { return 42; }",
+      "files": [],
+      "version": 1,
+      "versionHistory": [],
+      "receiptHash": "hash123",
+      "status": "ACCEPTED",
+      "serverReceiptId": "RCPT-ASGN-asgn-101-1794853897508-AA87222F",
+      "integrityProof": {
+        "prevHash": "f513842e568e010f7a932f21e91259cddd3bdc9c1165ab71f40922ae376c0e6d",
+        "payloadHash": "b672bec025e4f11b92b6b6736015ff7dcdffcba2356fa3b9c598401e59860805",
+        "chainHash": "4750f72f4bfe66ebc5a1084946d05251ab976d4c682f74c289fa68fd867ce41e"
+      }
+    },
+    "asgn-sub-asgn-101-1795745779358": {
+      "id": "asgn-sub-asgn-101-1795745779358",
+      "assignmentId": "asgn-101",
+      "studentId": "local-student",
+      "studentName": "Student",
+      "idempotencyKey": "idemp-asgn-asgn-101-1795745779358-p54qpx",
+      "submittedAt": 1795745779358,
+      "solutionText": "123",
+      "solutionCode": "/**\n * EduSync Distributed Systems Lab: RGA CRDT Implementation\n * Evaluated by: Prof. Nishant Singh & Deepika Bhansali\n */\n\nexport interface CRDTNode {\n  id: string; // client@clock\n  lamport: number;\n  client: string;\n  parent: string | null;\n  value: string;\n  tombstone: boolean;\n}\n\nexport function reconcileNodes(localNodes: CRDTNode[], remoteNodes: CRDTNode[]): CRDTNode[] {\n  // TODO: Implement deterministic tie-breaking by Lamport clock and Client ID\n  const map = new Map<string, CRDTNode>();\n  for (const n of localNodes) map.set(n.id, n);\n  for (const n of remoteNodes) {\n    if (!map.has(n.id)) {\n      map.set(n.id, n);\n    }\n  }\n  return Array.from(map.values()).sort((a, b) => {\n    if (a.lamport !== b.lamport) return a.lamport - b.lamport;\n    return a.client.localeCompare(b.client);\n  });\n}\n",
+      "files": [
+        {
+          "hash": "0535ac49d640806f92b3f0050ee97df8c713e35cd173f8c889a504af29e4abab",
+          "name": "crdt_reconcile.ts",
+          "mimeType": "application/typescript",
+          "sizeBytes": 811,
+          "uploadedAt": 1795745779345,
+          "authorId": "local-student",
+          "dataUri": "data:application/typescript;utf8,%2F**%0A%20*%20EduSync%20Distributed%20Systems%20Lab%3A%20RGA%20CRDT%20Implementation%0A%20*%20Evaluated%20by%3A%20Prof.%20Nishant%20Singh%20%26%20Deepika%20Bhansali%0A%20*%2F%0A%0Aexport%20interface%20CRDTNode%20%7B%0A%20%20id%3A%20string%3B%20%2F%2F%20client%40clock%0A%20%20lamport%3A%20number%3B%0A%20%20client%3A%20string%3B%0A%20%20parent%3A%20string%20%7C%20null%3B%0A%20%20value%3A%20string%3B%0A%20%20tombstone%3A%20boolean%3B%0A%7D%0A%0Aexport%20function%20reconcileNodes(localNodes%3A%20CRDTNode%5B%5D%2C%20remoteNodes%3A%20CRDTNode%5B%5D)%3A%20CRDTNode%5B%5D%20%7B%0A%20%20%2F%2F%20TODO%3A%20Implement%20deterministic%20tie-breaking%20by%20Lamport%20clock%20and%20Client%20ID%0A%20%20const%20map%20%3D%20new%20Map%3Cstring%2C%20CRDTNode%3E()%3B%0A%20%20for%20(const%20n%20of%20localNodes)%20map.set(n.id%2C%20n)%3B%0A%20%20for%20(const%20n%20of%20remoteNodes)%20%7B%0A%20%20%20%20if%20(!map.has(n.id))%20%7B%0A%20%20%20%20%20%20map.set(n.id%2C%20n)%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20return%20Array.from(map.values()).sort((a%2C%20b)%20%3D%3E%20%7B%0A%20%20%20%20if%20(a.lamport%20!%3D%3D%20b.lamport)%20return%20a.lamport%20-%20b.lamport%3B%0A%20%20%20%20return%20a.client.localeCompare(b.client)%3B%0A%20%20%7D)%3B%0A%7D%0A"
+        }
+      ],
+      "version": 1,
+      "versionHistory": [
+        {
+          "version": 1,
+          "fileHash": "0535ac49d640806f92b3f0050ee97df8c713e35cd173f8c889a504af29e4abab",
+          "fileName": "crdt_reconcile.ts",
+          "sizeBytes": 811,
+          "timestamp": 1795745779358,
+          "author": "Student",
+          "commitMessage": "200",
+          "parentHash": null
+        }
+      ],
+      "receiptHash": "3ab8ef2bdff596c58f9da66131c35d073179390bba9ec0eefbd4199e27909c07",
+      "status": "ACCEPTED",
+      "serverReceiptId": "RCPT-ASGN-asgn-101-1795745779372-6591E65D",
+      "integrityProof": {
+        "prevHash": "4750f72f4bfe66ebc5a1084946d05251ab976d4c682f74c289fa68fd867ce41e",
+        "payloadHash": "1aa5e31291d192adbc141c16882708ceb038340f878437f511f18daeb17a316e",
+        "chainHash": "4d242e62e637f8f5c1c1f3e8faa4df267bf304eb89efe9439490d06d250d0862"
+      }
+    }
+  },
+  "casFiles": {
+    "7249e6a4e5782b6005eb14473dc0eda7ebc71fab058c0393dd9292f8061d70dd": {
+      "hash": "7249e6a4e5782b6005eb14473dc0eda7ebc71fab058c0393dd9292f8061d70dd",
+      "name": "student_solution.ts",
+      "mimeType": "application/typescript",
+      "sizeBytes": 38,
+      "uploadedAt": 1794853881955,
+      "authorId": "student-arman",
+      "dataUri": "data:application/typescript;utf8,export%20function%20solve()%20%7B%20return%2042%3B%20%7D"
+    },
+    "0535ac49d640806f92b3f0050ee97df8c713e35cd173f8c889a504af29e4abab": {
+      "hash": "0535ac49d640806f92b3f0050ee97df8c713e35cd173f8c889a504af29e4abab",
+      "name": "crdt_reconcile.ts",
+      "mimeType": "application/typescript",
+      "sizeBytes": 811,
+      "uploadedAt": 1795745779345,
+      "authorId": "local-student",
+      "dataUri": "data:application/typescript;utf8,%2F**%0A%20*%20EduSync%20Distributed%20Systems%20Lab%3A%20RGA%20CRDT%20Implementation%0A%20*%20Evaluated%20by%3A%20Prof.%20Nishant%20Singh%20%26%20Deepika%20Bhansali%0A%20*%2F%0A%0Aexport%20interface%20CRDTNode%20%7B%0A%20%20id%3A%20string%3B%20%2F%2F%20client%40clock%0A%20%20lamport%3A%20number%3B%0A%20%20client%3A%20string%3B%0A%20%20parent%3A%20string%20%7C%20null%3B%0A%20%20value%3A%20string%3B%0A%20%20tombstone%3A%20boolean%3B%0A%7D%0A%0Aexport%20function%20reconcileNodes(localNodes%3A%20CRDTNode%5B%5D%2C%20remoteNodes%3A%20CRDTNode%5B%5D)%3A%20CRDTNode%5B%5D%20%7B%0A%20%20%2F%2F%20TODO%3A%20Implement%20deterministic%20tie-breaking%20by%20Lamport%20clock%20and%20Client%20ID%0A%20%20const%20map%20%3D%20new%20Map%3Cstring%2C%20CRDTNode%3E()%3B%0A%20%20for%20(const%20n%20of%20localNodes)%20map.set(n.id%2C%20n)%3B%0A%20%20for%20(const%20n%20of%20remoteNodes)%20%7B%0A%20%20%20%20if%20(!map.has(n.id))%20%7B%0A%20%20%20%20%20%20map.set(n.id%2C%20n)%3B%0A%20%20%20%20%7D%0A%20%20%7D%0A%20%20return%20Array.from(map.values()).sort((a%2C%20b)%20%3D%3E%20%7B%0A%20%20%20%20if%20(a.lamport%20!%3D%3D%20b.lamport)%20return%20a.lamport%20-%20b.lamport%3B%0A%20%20%20%20return%20a.client.localeCompare(b.client)%3B%0A%20%20%7D)%3B%0A%7D%0A"
+    }
+  },
+  "idempotencyKeys": {
+    "key-test-asgn-1": {
+      "submissionId": "sub-curl-1",
+      "processedAt": 1794853897508,
+      "receiptId": "RCPT-ASGN-asgn-101-1794853897508-AA87222F"
+    },
+    "idemp-asgn-asgn-101-1795745779358-p54qpx": {
+      "submissionId": "asgn-sub-asgn-101-1795745779358",
+      "processedAt": 1795745779372,
+      "receiptId": "RCPT-ASGN-asgn-101-1795745779372-6591E65D"
+    },
+    "idemp-prac-101-student-arman-1795753176842": {
+      "submissionId": "sub-prac-101-1795753176842",
+      "processedAt": 1795753176864,
+      "receiptId": "RCPT-prac-101-1795753176864-D494EA4B"
+    }
+  },
+  "documents": {
+    "doc-dist-sys-research": {
+      "id": "doc-dist-sys-research",
+      "title": "EduSync: Collaborative Research on Disconnected Learning",
+      "nodes": {
+        "Server_Genesis@1": {
+          "id": "Server_Genesis@1",
+          "lamport": 1,
+          "client": "Server_Genesis",
+          "parent": null,
+          "value": "E",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@2": {
+          "id": "Server_Genesis@2",
+          "lamport": 2,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@1",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@3": {
+          "id": "Server_Genesis@3",
+          "lamport": 3,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@2",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@4": {
+          "id": "Server_Genesis@4",
+          "lamport": 4,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@3",
+          "value": "S",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@5": {
+          "id": "Server_Genesis@5",
+          "lamport": 5,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@4",
+          "value": "y",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@6": {
+          "id": "Server_Genesis@6",
+          "lamport": 6,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@5",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@7": {
+          "id": "Server_Genesis@7",
+          "lamport": 7,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@6",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@8": {
+          "id": "Server_Genesis@8",
+          "lamport": 8,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@7",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@9": {
+          "id": "Server_Genesis@9",
+          "lamport": 9,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@8",
+          "value": "D",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@10": {
+          "id": "Server_Genesis@10",
+          "lamport": 10,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@9",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@11": {
+          "id": "Server_Genesis@11",
+          "lamport": 11,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@10",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@12": {
+          "id": "Server_Genesis@12",
+          "lamport": 12,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@11",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@13": {
+          "id": "Server_Genesis@13",
+          "lamport": 13,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@12",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@14": {
+          "id": "Server_Genesis@14",
+          "lamport": 14,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@13",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@15": {
+          "id": "Server_Genesis@15",
+          "lamport": 15,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@14",
+          "value": "b",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@16": {
+          "id": "Server_Genesis@16",
+          "lamport": 16,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@15",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@17": {
+          "id": "Server_Genesis@17",
+          "lamport": 17,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@16",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@18": {
+          "id": "Server_Genesis@18",
+          "lamport": 18,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@17",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@19": {
+          "id": "Server_Genesis@19",
+          "lamport": 19,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@18",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@20": {
+          "id": "Server_Genesis@20",
+          "lamport": 20,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@19",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@21": {
+          "id": "Server_Genesis@21",
+          "lamport": 21,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@20",
+          "value": "S",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@22": {
+          "id": "Server_Genesis@22",
+          "lamport": 22,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@21",
+          "value": "y",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@23": {
+          "id": "Server_Genesis@23",
+          "lamport": 23,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@22",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@24": {
+          "id": "Server_Genesis@24",
+          "lamport": 24,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@23",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@25": {
+          "id": "Server_Genesis@25",
+          "lamport": 25,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@24",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@26": {
+          "id": "Server_Genesis@26",
+          "lamport": 26,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@25",
+          "value": "m",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@27": {
+          "id": "Server_Genesis@27",
+          "lamport": 27,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@26",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@28": {
+          "id": "Server_Genesis@28",
+          "lamport": 28,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@27",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@29": {
+          "id": "Server_Genesis@29",
+          "lamport": 29,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@28",
+          "value": "R",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@30": {
+          "id": "Server_Genesis@30",
+          "lamport": 30,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@29",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@31": {
+          "id": "Server_Genesis@31",
+          "lamport": 31,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@30",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@32": {
+          "id": "Server_Genesis@32",
+          "lamport": 32,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@31",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@33": {
+          "id": "Server_Genesis@33",
+          "lamport": 33,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@32",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@34": {
+          "id": "Server_Genesis@34",
+          "lamport": 34,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@33",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@35": {
+          "id": "Server_Genesis@35",
+          "lamport": 35,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@34",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@36": {
+          "id": "Server_Genesis@36",
+          "lamport": 36,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@35",
+          "value": "h",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@37": {
+          "id": "Server_Genesis@37",
+          "lamport": 37,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@36",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@38": {
+          "id": "Server_Genesis@38",
+          "lamport": 38,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@37",
+          "value": "G",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@39": {
+          "id": "Server_Genesis@39",
+          "lamport": 39,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@38",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@40": {
+          "id": "Server_Genesis@40",
+          "lamport": 40,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@39",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@41": {
+          "id": "Server_Genesis@41",
+          "lamport": 41,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@40",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@42": {
+          "id": "Server_Genesis@42",
+          "lamport": 42,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@41",
+          "value": "p",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@43": {
+          "id": "Server_Genesis@43",
+          "lamport": 43,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@42",
+          "value": ".",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@44": {
+          "id": "Server_Genesis@44",
+          "lamport": 44,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@43",
+          "value": "\n",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@45": {
+          "id": "Server_Genesis@45",
+          "lamport": 45,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@44",
+          "value": "\n",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@46": {
+          "id": "Server_Genesis@46",
+          "lamport": 46,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@45",
+          "value": "A",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@47": {
+          "id": "Server_Genesis@47",
+          "lamport": 47,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@46",
+          "value": "b",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@48": {
+          "id": "Server_Genesis@48",
+          "lamport": 48,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@47",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@49": {
+          "id": "Server_Genesis@49",
+          "lamport": 49,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@48",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@50": {
+          "id": "Server_Genesis@50",
+          "lamport": 50,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@49",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@51": {
+          "id": "Server_Genesis@51",
+          "lamport": 51,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@50",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@52": {
+          "id": "Server_Genesis@52",
+          "lamport": 52,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@51",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@53": {
+          "id": "Server_Genesis@53",
+          "lamport": 53,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@52",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@54": {
+          "id": "Server_Genesis@54",
+          "lamport": 54,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@53",
+          "value": ":",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@55": {
+          "id": "Server_Genesis@55",
+          "lamport": 55,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@54",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@56": {
+          "id": "Server_Genesis@56",
+          "lamport": 56,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@55",
+          "value": "R",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@57": {
+          "id": "Server_Genesis@57",
+          "lamport": 57,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@56",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@58": {
+          "id": "Server_Genesis@58",
+          "lamport": 58,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@57",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@59": {
+          "id": "Server_Genesis@59",
+          "lamport": 59,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@58",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@60": {
+          "id": "Server_Genesis@60",
+          "lamport": 60,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@59",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@61": {
+          "id": "Server_Genesis@61",
+          "lamport": 61,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@60",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@62": {
+          "id": "Server_Genesis@62",
+          "lamport": 62,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@61",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@63": {
+          "id": "Server_Genesis@63",
+          "lamport": 63,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@62",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@64": {
+          "id": "Server_Genesis@64",
+          "lamport": 64,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@63",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@65": {
+          "id": "Server_Genesis@65",
+          "lamport": 65,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@64",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@66": {
+          "id": "Server_Genesis@66",
+          "lamport": 66,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@65",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@67": {
+          "id": "Server_Genesis@67",
+          "lamport": 67,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@66",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@68": {
+          "id": "Server_Genesis@68",
+          "lamport": 68,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@67",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@69": {
+          "id": "Server_Genesis@69",
+          "lamport": 69,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@68",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@70": {
+          "id": "Server_Genesis@70",
+          "lamport": 70,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@69",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@71": {
+          "id": "Server_Genesis@71",
+          "lamport": 71,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@70",
+          "value": "m",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@72": {
+          "id": "Server_Genesis@72",
+          "lamport": 72,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@71",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@73": {
+          "id": "Server_Genesis@73",
+          "lamport": 73,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@72",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@74": {
+          "id": "Server_Genesis@74",
+          "lamport": 74,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@73",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@75": {
+          "id": "Server_Genesis@75",
+          "lamport": 75,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@74",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@76": {
+          "id": "Server_Genesis@76",
+          "lamport": 76,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@75",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@77": {
+          "id": "Server_Genesis@77",
+          "lamport": 77,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@76",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@78": {
+          "id": "Server_Genesis@78",
+          "lamport": 78,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@77",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@79": {
+          "id": "Server_Genesis@79",
+          "lamport": 79,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@78",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@80": {
+          "id": "Server_Genesis@80",
+          "lamport": 80,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@79",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1794853860771
+        },
+        "Server_Genesis@81": {
+          "id": "Server_Genesis@81",
+          "lamport": 81,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@80",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@82": {
+          "id": "Server_Genesis@82",
+          "lamport": 82,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@81",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@83": {
+          "id": "Server_Genesis@83",
+          "lamport": 83,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@82",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@84": {
+          "id": "Server_Genesis@84",
+          "lamport": 84,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@83",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@85": {
+          "id": "Server_Genesis@85",
+          "lamport": 85,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@84",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@86": {
+          "id": "Server_Genesis@86",
+          "lamport": 86,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@85",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@87": {
+          "id": "Server_Genesis@87",
+          "lamport": 87,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@86",
+          "value": "v",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@88": {
+          "id": "Server_Genesis@88",
+          "lamport": 88,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@87",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@89": {
+          "id": "Server_Genesis@89",
+          "lamport": 89,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@88",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@90": {
+          "id": "Server_Genesis@90",
+          "lamport": 90,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@89",
+          "value": "y",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@91": {
+          "id": "Server_Genesis@91",
+          "lamport": 91,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@90",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@92": {
+          "id": "Server_Genesis@92",
+          "lamport": 92,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@91",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@93": {
+          "id": "Server_Genesis@93",
+          "lamport": 93,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@92",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@94": {
+          "id": "Server_Genesis@94",
+          "lamport": 94,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@93",
+          "value": "v",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@95": {
+          "id": "Server_Genesis@95",
+          "lamport": 95,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@94",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@96": {
+          "id": "Server_Genesis@96",
+          "lamport": 96,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@95",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@97": {
+          "id": "Server_Genesis@97",
+          "lamport": 97,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@96",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@98": {
+          "id": "Server_Genesis@98",
+          "lamport": 98,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@97",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@99": {
+          "id": "Server_Genesis@99",
+          "lamport": 99,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@98",
+          "value": "m",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@100": {
+          "id": "Server_Genesis@100",
+          "lamport": 100,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@99",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@101": {
+          "id": "Server_Genesis@101",
+          "lamport": 101,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@100",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@102": {
+          "id": "Server_Genesis@102",
+          "lamport": 102,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@101",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@103": {
+          "id": "Server_Genesis@103",
+          "lamport": 103,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@102",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@104": {
+          "id": "Server_Genesis@104",
+          "lamport": 104,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@103",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@105": {
+          "id": "Server_Genesis@105",
+          "lamport": 105,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@104",
+          "value": "f",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@106": {
+          "id": "Server_Genesis@106",
+          "lamport": 106,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@105",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@107": {
+          "id": "Server_Genesis@107",
+          "lamport": 107,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@106",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@108": {
+          "id": "Server_Genesis@108",
+          "lamport": 108,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@107",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@109": {
+          "id": "Server_Genesis@109",
+          "lamport": 109,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@108",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@110": {
+          "id": "Server_Genesis@110",
+          "lamport": 110,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@109",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@111": {
+          "id": "Server_Genesis@111",
+          "lamport": 111,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@110",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@112": {
+          "id": "Server_Genesis@112",
+          "lamport": 112,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@111",
+          "value": "v",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@113": {
+          "id": "Server_Genesis@113",
+          "lamport": 113,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@112",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@114": {
+          "id": "Server_Genesis@114",
+          "lamport": 114,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@113",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@115": {
+          "id": "Server_Genesis@115",
+          "lamport": 115,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@114",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@116": {
+          "id": "Server_Genesis@116",
+          "lamport": 116,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@115",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860772
+        },
+        "Server_Genesis@117": {
+          "id": "Server_Genesis@117",
+          "lamport": 117,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@116",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@118": {
+          "id": "Server_Genesis@118",
+          "lamport": 118,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@117",
+          "value": "h",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@119": {
+          "id": "Server_Genesis@119",
+          "lamport": 119,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@118",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@120": {
+          "id": "Server_Genesis@120",
+          "lamport": 120,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@119",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@121": {
+          "id": "Server_Genesis@121",
+          "lamport": 121,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@120",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@122": {
+          "id": "Server_Genesis@122",
+          "lamport": 122,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@121",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@123": {
+          "id": "Server_Genesis@123",
+          "lamport": 123,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@122",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@124": {
+          "id": "Server_Genesis@124",
+          "lamport": 124,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@123",
+          "value": "g",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@125": {
+          "id": "Server_Genesis@125",
+          "lamport": 125,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@124",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@126": {
+          "id": "Server_Genesis@126",
+          "lamport": 126,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@125",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@127": {
+          "id": "Server_Genesis@127",
+          "lamport": 127,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@126",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@128": {
+          "id": "Server_Genesis@128",
+          "lamport": 128,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@127",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@129": {
+          "id": "Server_Genesis@129",
+          "lamport": 129,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@128",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@130": {
+          "id": "Server_Genesis@130",
+          "lamport": 130,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@129",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@131": {
+          "id": "Server_Genesis@131",
+          "lamport": 131,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@130",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@132": {
+          "id": "Server_Genesis@132",
+          "lamport": 132,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@131",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@133": {
+          "id": "Server_Genesis@133",
+          "lamport": 133,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@132",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@134": {
+          "id": "Server_Genesis@134",
+          "lamport": 134,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@133",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@135": {
+          "id": "Server_Genesis@135",
+          "lamport": 135,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@134",
+          "value": "v",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@136": {
+          "id": "Server_Genesis@136",
+          "lamport": 136,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@135",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@137": {
+          "id": "Server_Genesis@137",
+          "lamport": 137,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@136",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@138": {
+          "id": "Server_Genesis@138",
+          "lamport": 138,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@137",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@139": {
+          "id": "Server_Genesis@139",
+          "lamport": 139,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@138",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@140": {
+          "id": "Server_Genesis@140",
+          "lamport": 140,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@139",
+          "value": "g",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@141": {
+          "id": "Server_Genesis@141",
+          "lamport": 141,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@140",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@142": {
+          "id": "Server_Genesis@142",
+          "lamport": 142,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@141",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@143": {
+          "id": "Server_Genesis@143",
+          "lamport": 143,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@142",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@144": {
+          "id": "Server_Genesis@144",
+          "lamport": 144,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@143",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@145": {
+          "id": "Server_Genesis@145",
+          "lamport": 145,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@144",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@146": {
+          "id": "Server_Genesis@146",
+          "lamport": 146,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@145",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@147": {
+          "id": "Server_Genesis@147",
+          "lamport": 147,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@146",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@148": {
+          "id": "Server_Genesis@148",
+          "lamport": 148,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@147",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@149": {
+          "id": "Server_Genesis@149",
+          "lamport": 149,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@148",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@150": {
+          "id": "Server_Genesis@150",
+          "lamport": 150,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@149",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@151": {
+          "id": "Server_Genesis@151",
+          "lamport": 151,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@150",
+          "value": "p",
+          "tombstone": false,
+          "createdAt": 1794853860773
+        },
+        "Server_Genesis@152": {
+          "id": "Server_Genesis@152",
+          "lamport": 152,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@151",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860774
+        },
+        "Server_Genesis@153": {
+          "id": "Server_Genesis@153",
+          "lamport": 153,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@152",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860774
+        },
+        "Server_Genesis@154": {
+          "id": "Server_Genesis@154",
+          "lamport": 154,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@153",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860774
+        },
+        "Server_Genesis@155": {
+          "id": "Server_Genesis@155",
+          "lamport": 155,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@154",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860774
+        },
+        "Server_Genesis@156": {
+          "id": "Server_Genesis@156",
+          "lamport": 156,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@155",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860774
+        },
+        "Server_Genesis@157": {
+          "id": "Server_Genesis@157",
+          "lamport": 157,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@156",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860774
+        },
+        "Server_Genesis@158": {
+          "id": "Server_Genesis@158",
+          "lamport": 158,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@157",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860774
+        },
+        "Server_Genesis@159": {
+          "id": "Server_Genesis@159",
+          "lamport": 159,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@158",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860775
+        },
+        "Server_Genesis@160": {
+          "id": "Server_Genesis@160",
+          "lamport": 160,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@159",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860775
+        },
+        "Server_Genesis@161": {
+          "id": "Server_Genesis@161",
+          "lamport": 161,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@160",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860775
+        },
+        "Server_Genesis@162": {
+          "id": "Server_Genesis@162",
+          "lamport": 162,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@161",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860775
+        },
+        "Server_Genesis@163": {
+          "id": "Server_Genesis@163",
+          "lamport": 163,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@162",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1794853860775
+        },
+        "Server_Genesis@164": {
+          "id": "Server_Genesis@164",
+          "lamport": 164,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@163",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860775
+        },
+        "Server_Genesis@165": {
+          "id": "Server_Genesis@165",
+          "lamport": 165,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@164",
+          "value": ".",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@166": {
+          "id": "Server_Genesis@166",
+          "lamport": 166,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@165",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@167": {
+          "id": "Server_Genesis@167",
+          "lamport": 167,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@166",
+          "value": "T",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@168": {
+          "id": "Server_Genesis@168",
+          "lamport": 168,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@167",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@169": {
+          "id": "Server_Genesis@169",
+          "lamport": 169,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@168",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@170": {
+          "id": "Server_Genesis@170",
+          "lamport": 170,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@169",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@171": {
+          "id": "Server_Genesis@171",
+          "lamport": 171,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@170",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@172": {
+          "id": "Server_Genesis@172",
+          "lamport": 172,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@171",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@173": {
+          "id": "Server_Genesis@173",
+          "lamport": 173,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@172",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@174": {
+          "id": "Server_Genesis@174",
+          "lamport": 174,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@173",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@175": {
+          "id": "Server_Genesis@175",
+          "lamport": 175,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@174",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@176": {
+          "id": "Server_Genesis@176",
+          "lamport": 176,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@175",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@177": {
+          "id": "Server_Genesis@177",
+          "lamport": 177,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@176",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@178": {
+          "id": "Server_Genesis@178",
+          "lamport": 178,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@177",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@179": {
+          "id": "Server_Genesis@179",
+          "lamport": 179,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@178",
+          "value": "w",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@180": {
+          "id": "Server_Genesis@180",
+          "lamport": 180,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@179",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@181": {
+          "id": "Server_Genesis@181",
+          "lamport": 181,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@180",
+          "value": "b",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@182": {
+          "id": "Server_Genesis@182",
+          "lamport": 182,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@181",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@183": {
+          "id": "Server_Genesis@183",
+          "lamport": 183,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@182",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@184": {
+          "id": "Server_Genesis@184",
+          "lamport": 184,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@183",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@185": {
+          "id": "Server_Genesis@185",
+          "lamport": 185,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@184",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@186": {
+          "id": "Server_Genesis@186",
+          "lamport": 186,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@185",
+          "value": "h",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@187": {
+          "id": "Server_Genesis@187",
+          "lamport": 187,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@186",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@188": {
+          "id": "Server_Genesis@188",
+          "lamport": 188,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@187",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@189": {
+          "id": "Server_Genesis@189",
+          "lamport": 189,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@188",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@190": {
+          "id": "Server_Genesis@190",
+          "lamport": 190,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@189",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@191": {
+          "id": "Server_Genesis@191",
+          "lamport": 191,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@190",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@192": {
+          "id": "Server_Genesis@192",
+          "lamport": 192,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@191",
+          "value": "u",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@193": {
+          "id": "Server_Genesis@193",
+          "lamport": 193,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@192",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@194": {
+          "id": "Server_Genesis@194",
+          "lamport": 194,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@193",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@195": {
+          "id": "Server_Genesis@195",
+          "lamport": 195,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@194",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@196": {
+          "id": "Server_Genesis@196",
+          "lamport": 196,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@195",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@197": {
+          "id": "Server_Genesis@197",
+          "lamport": 197,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@196",
+          "value": "f",
+          "tombstone": false,
+          "createdAt": 1794853860776
+        },
+        "Server_Genesis@198": {
+          "id": "Server_Genesis@198",
+          "lamport": 198,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@197",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@199": {
+          "id": "Server_Genesis@199",
+          "lamport": 199,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@198",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@200": {
+          "id": "Server_Genesis@200",
+          "lamport": 200,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@199",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@201": {
+          "id": "Server_Genesis@201",
+          "lamport": 201,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@200",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@202": {
+          "id": "Server_Genesis@202",
+          "lamport": 202,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@201",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@203": {
+          "id": "Server_Genesis@203",
+          "lamport": 203,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@202",
+          "value": "m",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@204": {
+          "id": "Server_Genesis@204",
+          "lamport": 204,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@203",
+          "value": "m",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@205": {
+          "id": "Server_Genesis@205",
+          "lamport": 205,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@204",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@206": {
+          "id": "Server_Genesis@206",
+          "lamport": 206,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@205",
+          "value": "d",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@207": {
+          "id": "Server_Genesis@207",
+          "lamport": 207,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@206",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@208": {
+          "id": "Server_Genesis@208",
+          "lamport": 208,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@207",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@209": {
+          "id": "Server_Genesis@209",
+          "lamport": 209,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@208",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@210": {
+          "id": "Server_Genesis@210",
+          "lamport": 210,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@209",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@211": {
+          "id": "Server_Genesis@211",
+          "lamport": 211,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@210",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@212": {
+          "id": "Server_Genesis@212",
+          "lamport": 212,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@211",
+          "value": "y",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@213": {
+          "id": "Server_Genesis@213",
+          "lamport": 213,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@212",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@214": {
+          "id": "Server_Genesis@214",
+          "lamport": 214,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@213",
+          "value": "w",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@215": {
+          "id": "Server_Genesis@215",
+          "lamport": 215,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@214",
+          "value": "h",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@216": {
+          "id": "Server_Genesis@216",
+          "lamport": 216,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@215",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@217": {
+          "id": "Server_Genesis@217",
+          "lamport": 217,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@216",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@218": {
+          "id": "Server_Genesis@218",
+          "lamport": 218,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@217",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@219": {
+          "id": "Server_Genesis@219",
+          "lamport": 219,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@218",
+          "value": "T",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@220": {
+          "id": "Server_Genesis@220",
+          "lamport": 220,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@219",
+          "value": "C",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@221": {
+          "id": "Server_Genesis@221",
+          "lamport": 221,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@220",
+          "value": "P",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@222": {
+          "id": "Server_Genesis@222",
+          "lamport": 222,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@221",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@223": {
+          "id": "Server_Genesis@223",
+          "lamport": 223,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@222",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@224": {
+          "id": "Server_Genesis@224",
+          "lamport": 224,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@223",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@225": {
+          "id": "Server_Genesis@225",
+          "lamport": 225,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@224",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@226": {
+          "id": "Server_Genesis@226",
+          "lamport": 226,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@225",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860777
+        },
+        "Server_Genesis@227": {
+          "id": "Server_Genesis@227",
+          "lamport": 227,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@226",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@228": {
+          "id": "Server_Genesis@228",
+          "lamport": 228,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@227",
+          "value": "c",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@229": {
+          "id": "Server_Genesis@229",
+          "lamport": 229,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@228",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@230": {
+          "id": "Server_Genesis@230",
+          "lamport": 230,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@229",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@231": {
+          "id": "Server_Genesis@231",
+          "lamport": 231,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@230",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@232": {
+          "id": "Server_Genesis@232",
+          "lamport": 232,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@231",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@233": {
+          "id": "Server_Genesis@233",
+          "lamport": 233,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@232",
+          "value": " ",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@234": {
+          "id": "Server_Genesis@234",
+          "lamport": 234,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@233",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@235": {
+          "id": "Server_Genesis@235",
+          "lamport": 235,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@234",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@236": {
+          "id": "Server_Genesis@236",
+          "lamport": 236,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@235",
+          "value": "r",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@237": {
+          "id": "Server_Genesis@237",
+          "lamport": 237,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@236",
+          "value": "m",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@238": {
+          "id": "Server_Genesis@238",
+          "lamport": 238,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@237",
+          "value": "i",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@239": {
+          "id": "Server_Genesis@239",
+          "lamport": 239,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@238",
+          "value": "n",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@240": {
+          "id": "Server_Genesis@240",
+          "lamport": 240,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@239",
+          "value": "a",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@241": {
+          "id": "Server_Genesis@241",
+          "lamport": 241,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@240",
+          "value": "t",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@242": {
+          "id": "Server_Genesis@242",
+          "lamport": 242,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@241",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@243": {
+          "id": "Server_Genesis@243",
+          "lamport": 243,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@242",
+          "value": "s",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Server_Genesis@244": {
+          "id": "Server_Genesis@244",
+          "lamport": 244,
+          "client": "Server_Genesis",
+          "parent": "Server_Genesis@243",
+          "value": ".",
+          "tombstone": false,
+          "createdAt": 1794853860778
+        },
+        "Prof. Deepika Bhansali@766": {
+          "id": "Prof. Deepika Bhansali@766",
+          "lamport": 766,
+          "client": "Prof. Deepika Bhansali",
+          "parent": "Genesis@765",
+          "value": "\n",
+          "tombstone": false,
+          "createdAt": 1795753304232
+        },
+        "Prof. Deepika Bhansali@767": {
+          "id": "Prof. Deepika Bhansali@767",
+          "lamport": 767,
+          "client": "Prof. Deepika Bhansali",
+          "parent": "Prof. Deepika Bhansali@766",
+          "value": "h",
+          "tombstone": false,
+          "createdAt": 1795753304232
+        },
+        "Prof. Deepika Bhansali@768": {
+          "id": "Prof. Deepika Bhansali@768",
+          "lamport": 768,
+          "client": "Prof. Deepika Bhansali",
+          "parent": "Prof. Deepika Bhansali@767",
+          "value": "e",
+          "tombstone": false,
+          "createdAt": 1795753304232
+        },
+        "Prof. Deepika Bhansali@769": {
+          "id": "Prof. Deepika Bhansali@769",
+          "lamport": 769,
+          "client": "Prof. Deepika Bhansali",
+          "parent": "Prof. Deepika Bhansali@768",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1795753304232
+        },
+        "Prof. Deepika Bhansali@770": {
+          "id": "Prof. Deepika Bhansali@770",
+          "lamport": 770,
+          "client": "Prof. Deepika Bhansali",
+          "parent": "Prof. Deepika Bhansali@769",
+          "value": "l",
+          "tombstone": false,
+          "createdAt": 1795753304232
+        },
+        "Prof. Deepika Bhansali@771": {
+          "id": "Prof. Deepika Bhansali@771",
+          "lamport": 771,
+          "client": "Prof. Deepika Bhansali",
+          "parent": "Prof. Deepika Bhansali@770",
+          "value": "o",
+          "tombstone": false,
+          "createdAt": 1795753304232
+        }
+      },
+      "rootOrder": [
+        "Server_Genesis@1",
+        "Server_Genesis@2",
+        "Server_Genesis@3",
+        "Server_Genesis@4",
+        "Server_Genesis@5",
+        "Server_Genesis@6",
+        "Server_Genesis@7",
+        "Server_Genesis@8",
+        "Server_Genesis@9",
+        "Server_Genesis@10",
+        "Server_Genesis@11",
+        "Server_Genesis@12",
+        "Server_Genesis@13",
+        "Server_Genesis@14",
+        "Server_Genesis@15",
+        "Server_Genesis@16",
+        "Server_Genesis@17",
+        "Server_Genesis@18",
+        "Server_Genesis@19",
+        "Server_Genesis@20",
+        "Server_Genesis@21",
+        "Server_Genesis@22",
+        "Server_Genesis@23",
+        "Server_Genesis@24",
+        "Server_Genesis@25",
+        "Server_Genesis@26",
+        "Server_Genesis@27",
+        "Server_Genesis@28",
+        "Server_Genesis@29",
+        "Server_Genesis@30",
+        "Server_Genesis@31",
+        "Server_Genesis@32",
+        "Server_Genesis@33",
+        "Server_Genesis@34",
+        "Server_Genesis@35",
+        "Server_Genesis@36",
+        "Server_Genesis@37",
+        "Server_Genesis@38",
+        "Server_Genesis@39",
+        "Server_Genesis@40",
+        "Server_Genesis@41",
+        "Server_Genesis@42",
+        "Server_Genesis@43",
+        "Server_Genesis@44",
+        "Server_Genesis@45",
+        "Server_Genesis@46",
+        "Server_Genesis@47",
+        "Server_Genesis@48",
+        "Server_Genesis@49",
+        "Server_Genesis@50",
+        "Server_Genesis@51",
+        "Server_Genesis@52",
+        "Server_Genesis@53",
+        "Server_Genesis@54",
+        "Server_Genesis@55",
+        "Server_Genesis@56",
+        "Server_Genesis@57",
+        "Server_Genesis@58",
+        "Server_Genesis@59",
+        "Server_Genesis@60",
+        "Server_Genesis@61",
+        "Server_Genesis@62",
+        "Server_Genesis@63",
+        "Server_Genesis@64",
+        "Server_Genesis@65",
+        "Server_Genesis@66",
+        "Server_Genesis@67",
+        "Server_Genesis@68",
+        "Server_Genesis@69",
+        "Server_Genesis@70",
+        "Server_Genesis@71",
+        "Server_Genesis@72",
+        "Server_Genesis@73",
+        "Server_Genesis@74",
+        "Server_Genesis@75",
+        "Server_Genesis@76",
+        "Server_Genesis@77",
+        "Server_Genesis@78",
+        "Server_Genesis@79",
+        "Server_Genesis@80",
+        "Server_Genesis@81",
+        "Server_Genesis@82",
+        "Server_Genesis@83",
+        "Server_Genesis@84",
+        "Server_Genesis@85",
+        "Server_Genesis@86",
+        "Server_Genesis@87",
+        "Server_Genesis@88",
+        "Server_Genesis@89",
+        "Server_Genesis@90",
+        "Server_Genesis@91",
+        "Server_Genesis@92",
+        "Server_Genesis@93",
+        "Server_Genesis@94",
+        "Server_Genesis@95",
+        "Server_Genesis@96",
+        "Server_Genesis@97",
+        "Server_Genesis@98",
+        "Server_Genesis@99",
+        "Server_Genesis@100",
+        "Server_Genesis@101",
+        "Server_Genesis@102",
+        "Server_Genesis@103",
+        "Server_Genesis@104",
+        "Server_Genesis@105",
+        "Server_Genesis@106",
+        "Server_Genesis@107",
+        "Server_Genesis@108",
+        "Server_Genesis@109",
+        "Server_Genesis@110",
+        "Server_Genesis@111",
+        "Server_Genesis@112",
+        "Server_Genesis@113",
+        "Server_Genesis@114",
+        "Server_Genesis@115",
+        "Server_Genesis@116",
+        "Server_Genesis@117",
+        "Server_Genesis@118",
+        "Server_Genesis@119",
+        "Server_Genesis@120",
+        "Server_Genesis@121",
+        "Server_Genesis@122",
+        "Server_Genesis@123",
+        "Server_Genesis@124",
+        "Server_Genesis@125",
+        "Server_Genesis@126",
+        "Server_Genesis@127",
+        "Server_Genesis@128",
+        "Server_Genesis@129",
+        "Server_Genesis@130",
+        "Server_Genesis@131",
+        "Server_Genesis@132",
+        "Server_Genesis@133",
+        "Server_Genesis@134",
+        "Server_Genesis@135",
+        "Server_Genesis@136",
+        "Server_Genesis@137",
+        "Server_Genesis@138",
+        "Server_Genesis@139",
+        "Server_Genesis@140",
+        "Server_Genesis@141",
+        "Server_Genesis@142",
+        "Server_Genesis@143",
+        "Server_Genesis@144",
+        "Server_Genesis@145",
+        "Server_Genesis@146",
+        "Server_Genesis@147",
+        "Server_Genesis@148",
+        "Server_Genesis@149",
+        "Server_Genesis@150",
+        "Server_Genesis@151",
+        "Server_Genesis@152",
+        "Server_Genesis@153",
+        "Server_Genesis@154",
+        "Server_Genesis@155",
+        "Server_Genesis@156",
+        "Server_Genesis@157",
+        "Server_Genesis@158",
+        "Server_Genesis@159",
+        "Server_Genesis@160",
+        "Server_Genesis@161",
+        "Server_Genesis@162",
+        "Server_Genesis@163",
+        "Server_Genesis@164",
+        "Server_Genesis@165",
+        "Server_Genesis@166",
+        "Server_Genesis@167",
+        "Server_Genesis@168",
+        "Server_Genesis@169",
+        "Server_Genesis@170",
+        "Server_Genesis@171",
+        "Server_Genesis@172",
+        "Server_Genesis@173",
+        "Server_Genesis@174",
+        "Server_Genesis@175",
+        "Server_Genesis@176",
+        "Server_Genesis@177",
+        "Server_Genesis@178",
+        "Server_Genesis@179",
+        "Server_Genesis@180",
+        "Server_Genesis@181",
+        "Server_Genesis@182",
+        "Server_Genesis@183",
+        "Server_Genesis@184",
+        "Server_Genesis@185",
+        "Server_Genesis@186",
+        "Server_Genesis@187",
+        "Server_Genesis@188",
+        "Server_Genesis@189",
+        "Server_Genesis@190",
+        "Server_Genesis@191",
+        "Server_Genesis@192",
+        "Server_Genesis@193",
+        "Server_Genesis@194",
+        "Server_Genesis@195",
+        "Server_Genesis@196",
+        "Server_Genesis@197",
+        "Server_Genesis@198",
+        "Server_Genesis@199",
+        "Server_Genesis@200",
+        "Server_Genesis@201",
+        "Server_Genesis@202",
+        "Server_Genesis@203",
+        "Server_Genesis@204",
+        "Server_Genesis@205",
+        "Server_Genesis@206",
+        "Server_Genesis@207",
+        "Server_Genesis@208",
+        "Server_Genesis@209",
+        "Server_Genesis@210",
+        "Server_Genesis@211",
+        "Server_Genesis@212",
+        "Server_Genesis@213",
+        "Server_Genesis@214",
+        "Server_Genesis@215",
+        "Server_Genesis@216",
+        "Server_Genesis@217",
+        "Server_Genesis@218",
+        "Server_Genesis@219",
+        "Server_Genesis@220",
+        "Server_Genesis@221",
+        "Server_Genesis@222",
+        "Server_Genesis@223",
+        "Server_Genesis@224",
+        "Server_Genesis@225",
+        "Server_Genesis@226",
+        "Server_Genesis@227",
+        "Server_Genesis@228",
+        "Server_Genesis@229",
+        "Server_Genesis@230",
+        "Server_Genesis@231",
+        "Server_Genesis@232",
+        "Server_Genesis@233",
+        "Server_Genesis@234",
+        "Server_Genesis@235",
+        "Server_Genesis@236",
+        "Server_Genesis@237",
+        "Server_Genesis@238",
+        "Server_Genesis@239",
+        "Server_Genesis@240",
+        "Server_Genesis@241",
+        "Server_Genesis@242",
+        "Server_Genesis@243",
+        "Server_Genesis@244"
+      ],
+      "vectorClock": {
+        "Server_Genesis": 244,
+        "Genesis": 765,
+        "Prof. Deepika Bhansali": 6
+      },
+      "lastModified": 1795753304234,
+      "version": 251
+    }
+  },
+  "auditChain": [
+    {
+      "blockIndex": 0,
+      "timestamp": 1794853860778,
+      "action": "GENESIS",
+      "entityId": "SYSTEM",
+      "authorId": "root",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "payloadHash": "ca358c7a9a572cc33aee3abb8194bf16253aa7a3c54970d51f3e8f9cdbaf23c3",
+      "hash": "f513842e568e010f7a932f21e91259cddd3bdc9c1165ab71f40922ae376c0e6d"
+    },
+    {
+      "blockIndex": 1,
+      "timestamp": 1794853897508,
+      "action": "ASSIGNMENT_SUBMISSION",
+      "entityId": "sub-curl-1",
+      "authorId": "student-arman",
+      "prevHash": "f513842e568e010f7a932f21e91259cddd3bdc9c1165ab71f40922ae376c0e6d",
+      "payloadHash": "b672bec025e4f11b92b6b6736015ff7dcdffcba2356fa3b9c598401e59860805",
+      "hash": "4750f72f4bfe66ebc5a1084946d05251ab976d4c682f74c289fa68fd867ce41e"
+    },
+    {
+      "blockIndex": 2,
+      "timestamp": 1795745779372,
+      "action": "ASSIGNMENT_SUBMISSION",
+      "entityId": "asgn-sub-asgn-101-1795745779358",
+      "authorId": "local-student",
+      "prevHash": "4750f72f4bfe66ebc5a1084946d05251ab976d4c682f74c289fa68fd867ce41e",
+      "payloadHash": "1aa5e31291d192adbc141c16882708ceb038340f878437f511f18daeb17a316e",
+      "hash": "4d242e62e637f8f5c1c1f3e8faa4df267bf304eb89efe9439490d06d250d0862"
+    },
+    {
+      "blockIndex": 3,
+      "timestamp": 1795753176864,
+      "action": "EXAM_SUBMISSION",
+      "entityId": "sub-prac-101-1795753176842",
+      "authorId": "student-arman",
+      "prevHash": "4d242e62e637f8f5c1c1f3e8faa4df267bf304eb89efe9439490d06d250d0862",
+      "payloadHash": "34e5a01a3140d7cbe4630b8ee4a0133d9c533ca82ebf06a1bea55de0561b5be0",
+      "hash": "543d57e2ce1dee3ff1dc56b653b011cb74e613cbf9fb10231414541a8be3cc0b"
+    }
+  ],
+  "metrics": {
+    "totalSyncedOperations": 9,
+    "duplicateSubmissionsPrevented": 1,
+    "activeConnectedPeers": 3,
+    "lastSyncTimestamp": 1795753304234
+  }
+}

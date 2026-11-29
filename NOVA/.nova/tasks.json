@@ -1,0 +1,30 @@
+[
+  {
+    "taskId": "TASK-0993",
+    "title": "w",
+    "status": "failed",
+    "profile": "Productivity",
+    "currentStep": 2,
+    "totalSteps": 2,
+    "steps": [
+      {
+        "index": 1,
+        "name": "Analyze task objective",
+        "agent": "Orchestrator",
+        "model": "qwen3:8b",
+        "status": "failed",
+        "outputPreview": "Error: The operation was aborted due to timeout"
+      },
+      {
+        "index": 2,
+        "name": "Execute operations",
+        "agent": "Worker",
+        "model": "qwen3:8b",
+        "status": "active"
+      }
+    ],
+    "lastCheckpointTime": "4:30:07 PM",
+    "canResume": true,
+    "recoveryTries": 0
+  }
+]
