@@ -20,10 +20,15 @@ export class RealNetworkManager {
     if (typeof window !== 'undefined') {
       window.addEventListener('online', () => this.handleNetworkEvent(true));
       window.addEventListener('offline', () => this.handleNetworkEvent(false));
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          this.checkConnectivity();
+        }
+      });
 
       // Verify immediately on load (so static hosting such as GitHub Pages transitions cleanly to Offline Engine)
       this.checkConnectivity();
-      // Periodic non-blocking background heartbeat to verify true cloud connectivity
+      // Fixed 5-second interval heartbeat to detect when internet/backend comes back mid-work
       this.pingInterval = setInterval(() => this.checkConnectivity(), 5000);
     }
   }

@@ -111,28 +111,6 @@ export function App() {
       }
     }).catch(() => {});
 
-    if (networkManager.isOnline()) {
-      Promise.all([
-        networkManager.fetch('/api/lessons').then(r => (r.ok ? r.json() : null)),
-        networkManager.fetch('/api/assignments').then(r => (r.ok ? r.json() : null)),
-        networkManager.fetch('/api/exams').then(r => (r.ok ? r.json() : null)),
-        networkManager.fetch('/api/assignments/submissions/all').then(r => (r.ok ? r.json() : null)),
-        networkManager.fetch('/api/submissions').then(r => (r.ok ? r.json() : null)),
-        networkManager.fetch('/api/grades/ranking').then(r => (r.ok ? r.json() : null))
-      ])
-        .then(async ([lessonsData, assignmentsData, examsData, asgnSubsData, examSubsData, rankingsData]) => {
-          if (lessonsData?.lessons?.length) await localDB.saveLessons(lessonsData.lessons);
-          if (assignmentsData?.assignments?.length) await localDB.saveAssignments(assignmentsData.assignments);
-          if (examsData?.exams?.length) await localDB.saveExams(examsData.exams);
-          if (asgnSubsData?.submissions?.length) await localDB.saveAssignmentSubmissions(asgnSubsData.submissions);
-          if (examSubsData?.submissions?.length) await localDB.saveExamSubmissions(examSubsData.submissions);
-          if (rankingsData?.rankings?.length) await localDB.saveRankings(rankingsData.rankings);
-        })
-        .catch(() => {
-          // Offline fallback handled cleanly by localDB
-        });
-    }
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -147,6 +125,30 @@ export function App() {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [currentUser?.id]);
+
+  // Automatically pull latest server catalog & grades whenever connectivity returns mid-work
+  useEffect(() => {
+    if (!isOnline) return;
+    Promise.all([
+      networkManager.fetch('/api/lessons').then(r => (r.ok ? r.json() : null)),
+      networkManager.fetch('/api/assignments').then(r => (r.ok ? r.json() : null)),
+      networkManager.fetch('/api/exams').then(r => (r.ok ? r.json() : null)),
+      networkManager.fetch('/api/assignments/submissions/all').then(r => (r.ok ? r.json() : null)),
+      networkManager.fetch('/api/submissions').then(r => (r.ok ? r.json() : null)),
+      networkManager.fetch('/api/grades/ranking').then(r => (r.ok ? r.json() : null))
+    ])
+      .then(async ([lessonsData, assignmentsData, examsData, asgnSubsData, examSubsData, rankingsData]) => {
+        if (lessonsData?.lessons?.length) await localDB.saveLessons(lessonsData.lessons);
+        if (assignmentsData?.assignments?.length) await localDB.saveAssignments(assignmentsData.assignments);
+        if (examsData?.exams?.length) await localDB.saveExams(examsData.exams);
+        if (asgnSubsData?.submissions?.length) await localDB.saveAssignmentSubmissions(asgnSubsData.submissions);
+        if (examSubsData?.submissions?.length) await localDB.saveExamSubmissions(examSubsData.submissions);
+        if (rankingsData?.rankings?.length) await localDB.saveRankings(rankingsData.rankings);
+      })
+      .catch(() => {
+        // Offline fallback handled cleanly by localDB
+      });
+  }, [isOnline, currentUser?.id]);
 
   const handleLoginSuccess = (user: User) => {
     setCurrentUser(user);
