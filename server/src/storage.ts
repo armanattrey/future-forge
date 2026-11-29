@@ -19,6 +19,7 @@ import {
   StoredUserAccount,
   EmailNotificationLog,
   GoogleEmailCheckResult,
+  GmailRecoveryRequest,
   computeAuditHash,
   sha256
 } from '@edusync/shared';
@@ -30,7 +31,7 @@ import { mailService } from './services/mailService';
 const DATA_FILE = path.join(process.cwd(), 'data/db.json');
 
 interface OtpTokenRecord {
-  purpose: 'GMAIL_VERIFY' | 'PASSWORD_RESET';
+  purpose: 'GMAIL_VERIFY' | 'PASSWORD_RESET' | 'SELF_GMAIL_SHIFT';
   otpHash: string;
   targetEmail: string;
   expiresAt: number;
@@ -50,6 +51,7 @@ interface DatabaseSchema {
   auditChain: AuditBlock[];
   otpTokens: Record<string, OtpTokenRecord>;
   emailNotifications: EmailNotificationLog[];
+  gmailRecoveryRequests: GmailRecoveryRequest[];
   metrics: {
     totalSyncedOperations: number;
     duplicateSubmissionsPrevented: number;
@@ -87,6 +89,7 @@ export class EduSyncDatabase {
           auditChain: parsed.auditChain || [],
           otpTokens: parsed.otpTokens || {},
           emailNotifications: parsed.emailNotifications || [],
+          gmailRecoveryRequests: parsed.gmailRecoveryRequests || [],
           metrics: parsed.metrics || {
             totalSyncedOperations: 0,
             duplicateSubmissionsPrevented: 0,
@@ -112,6 +115,7 @@ export class EduSyncDatabase {
       auditChain: [],
       otpTokens: {},
       emailNotifications: [],
+      gmailRecoveryRequests: [],
       metrics: {
         totalSyncedOperations: 0,
         duplicateSubmissionsPrevented: 0,
@@ -1168,6 +1172,255 @@ export class EduSyncDatabase {
       verifier: user,
       googleCheck,
       notification
+    };
+  }
+
+  /**
+   * Self-service Gmail shift (when user HAS access to their current Gmail).
+   * Dispatches a 6-digit authorization OTP to the user's CURRENT Gmail first.
+   */
+  public async requestSelfGmailShift(params: {
+    userId: string;
+    newEmail: string;
+    skipNetworkMx?: boolean;
+  }): Promise<{
+    success: boolean;
+    currentEmail?: string;
+    targetEmail?: string;
+    googleCheck?: GoogleEmailCheckResult;
+    notification?: EmailNotificationLog;
+    error?: string;
+  }> {
+    const user = this.findRawUser(params.userId);
+    if (!user) return { success: false, error: 'Account not found.' };
+    if (user.active === false) return { success: false, error: 'Account is suspended.' };
+
+    const cleanNew = (params.newEmail || '').trim().toLowerCase();
+    if (cleanNew === user.email.toLowerCase()) {
+      return { success: false, error: 'New Gmail must be different from your current connected Gmail.' };
+    }
+
+    const googleCheck = await mailService.verifyGoogleEmailDomain(cleanNew, {
+      skipNetworkMx: params.skipNetworkMx
+    });
+    if (!googleCheck.validFormat || !googleCheck.isGoogleDomain) {
+      return { success: false, googleCheck, error: googleCheck.reason };
+    }
+
+    const conflict = Object.values(this.data.users || {}).some(
+      u => u.id !== user.id && u.email.toLowerCase() === cleanNew
+    );
+    if (conflict) {
+      return { success: false, googleCheck, error: `Gmail "${cleanNew}" is already linked to another Unique ID.` };
+    }
+
+    if (!this.data.otpTokens) this.data.otpTokens = {};
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    this.data.otpTokens[`${user.id}:SELF_GMAIL_SHIFT`] = {
+      purpose: 'SELF_GMAIL_SHIFT',
+      otpHash: sha256(`${user.salt}:${code}`),
+      targetEmail: cleanNew,
+      createdAt: Date.now(),
+      expiresAt: Date.now() + 15 * 60 * 1000
+    };
+    this.saveToDisk();
+
+    const notification = await mailService.sendNotification({
+      recipientUniqueId: user.uniqueId,
+      recipientEmail: user.email,
+      recipientName: user.name,
+      kind: 'GMAIL_VERIFICATION',
+      subject: `Authorize Gmail Shift for EduSync ID ${user.uniqueId}`,
+      otpCode: code,
+      textBody: `Hello ${user.name},\n\nYou requested to shift your connected EduSync Gmail from ${user.email} to ${cleanNew}.\nEnter this 6-digit authorization code from your current Gmail: ${code}\n\nIf you do not have access to ${user.email}, contact Central Administration.`
+    });
+    this.recordMailNotification(notification);
+
+    return {
+      success: true,
+      currentEmail: user.email,
+      targetEmail: cleanNew,
+      googleCheck,
+      notification
+    };
+  }
+
+  public async confirmSelfGmailShift(params: {
+    userId: string;
+    otp: string;
+  }): Promise<{
+    success: boolean;
+    user?: User;
+    offlineVerifiers?: StoredUserAccount[];
+    notification?: EmailNotificationLog;
+    error?: string;
+  }> {
+    const user = this.findRawUser(params.userId);
+    if (!user) return { success: false, error: 'Account not found.' };
+
+    const record = this.data.otpTokens?.[`${user.id}:SELF_GMAIL_SHIFT`];
+    if (!record) {
+      return { success: false, error: 'No pending Gmail shift request found. Request a shift code first.' };
+    }
+    if (Date.now() > record.expiresAt) {
+      delete this.data.otpTokens[`${user.id}:SELF_GMAIL_SHIFT`];
+      this.saveToDisk();
+      return { success: false, error: 'Authorization code expired. Please request a fresh code.' };
+    }
+    if (sha256(`${user.salt}:${params.otp.trim()}`) !== record.otpHash) {
+      return { success: false, error: 'Invalid authorization code.' };
+    }
+
+    const conflict = Object.values(this.data.users || {}).some(
+      u => u.id !== user.id && u.email.toLowerCase() === record.targetEmail.toLowerCase()
+    );
+    if (conflict) {
+      return { success: false, error: `Gmail "${record.targetEmail}" was claimed by another account.` };
+    }
+
+    const previousEmail = user.email;
+    const nextEmail = record.targetEmail.toLowerCase();
+    delete this.data.otpTokens[`${user.id}:SELF_GMAIL_SHIFT`];
+
+    user.email = nextEmail;
+    user.emailVerified = false;
+    user.emailVerificationMethod = 'PENDING';
+    user.emailVerifiedAt = undefined;
+    user.googleSub = undefined;
+    user.lastEmailUpdatedAt = Date.now();
+
+    this.appendAuditBlock('SELF_GMAIL_SHIFTED', user.id, user.id, {
+      uniqueId: user.uniqueId,
+      previousEmail,
+      newEmail: nextEmail
+    });
+
+    const alertOld = await mailService.sendNotification({
+      recipientUniqueId: user.uniqueId,
+      recipientEmail: previousEmail,
+      recipientName: user.name,
+      kind: 'GMAIL_CHANGED_NOTICE',
+      subject: `EduSync Security Notice: Gmail Shifted for ${user.uniqueId}`,
+      textBody: `Hello ${user.name},\n\nYour EduSync account (${user.uniqueId}) was shifted from ${previousEmail} to ${nextEmail}. If you did not authorize this, contact Central Administration immediately.`
+    });
+    this.recordMailNotification(alertOld);
+
+    const newVerifyOtp = this.generateAndStoreOtp(user, 'GMAIL_VERIFY');
+    const notifyNew = await mailService.sendNotification({
+      recipientUniqueId: user.uniqueId,
+      recipientEmail: nextEmail,
+      recipientName: user.name,
+      kind: 'GMAIL_VERIFICATION',
+      subject: `EduSync: Verify your new connected Gmail (${user.uniqueId})`,
+      otpCode: newVerifyOtp,
+      textBody: `Hello ${user.name},\n\nYour EduSync ID (${user.uniqueId}) is now linked to ${nextEmail}. Verify it with code: ${newVerifyOtp}`
+    });
+    this.recordMailNotification(notifyNew);
+
+    this.saveToDisk();
+    postgresService.saveUser(user).catch(console.error);
+
+    return {
+      success: true,
+      user: this.sanitizeUser(user),
+      offlineVerifiers: user.role === 'admin' ? this.getOfflineAuthDirectory() : [user],
+      notification: notifyNew
+    };
+  }
+
+  /**
+   * "Don't have email access -> Central Admin" recovery request queue
+   */
+  public submitGmailRecoveryRequest(params: {
+    identifier: string;
+    requestedNewEmail?: string;
+    reason?: string;
+  }): { success: boolean; request?: GmailRecoveryRequest; error?: string } {
+    const user = this.findRawUser(params.identifier);
+    if (!user) {
+      return { success: false, error: `No account found for Unique ID or Email "${params.identifier}".` };
+    }
+    if (!this.data.gmailRecoveryRequests) this.data.gmailRecoveryRequests = [];
+
+    const reqItem: GmailRecoveryRequest = {
+      id: `grec-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      userId: user.id,
+      uniqueId: user.uniqueId,
+      userName: user.name,
+      role: user.role,
+      currentEmail: user.email,
+      requestedNewEmail: params.requestedNewEmail?.trim().toLowerCase() || undefined,
+      reason: (params.reason || 'Lost access to current Gmail account; requesting Central Admin re-binding.').trim(),
+      status: 'PENDING',
+      createdAt: Date.now()
+    };
+
+    this.data.gmailRecoveryRequests.unshift(reqItem);
+    this.appendAuditBlock('GMAIL_RECOVERY_REQUESTED', user.id, user.id, {
+      uniqueId: user.uniqueId,
+      requestId: reqItem.id,
+      requestedNewEmail: reqItem.requestedNewEmail
+    });
+    this.saveToDisk();
+
+    return { success: true, request: reqItem };
+  }
+
+  public getGmailRecoveryRequests(): GmailRecoveryRequest[] {
+    return this.data.gmailRecoveryRequests || [];
+  }
+
+  public async resolveGmailRecoveryRequest(params: {
+    requestId: string;
+    action: 'RESOLVE' | 'DISMISS';
+    newEmail?: string;
+    actorId: string;
+    skipNetworkMx?: boolean;
+  }): Promise<{
+    success: boolean;
+    request?: GmailRecoveryRequest;
+    user?: User;
+    notification?: EmailNotificationLog;
+    error?: string;
+  }> {
+    const list = this.data.gmailRecoveryRequests || [];
+    const reqItem = list.find(r => r.id === params.requestId);
+    if (!reqItem) return { success: false, error: 'Recovery request not found.' };
+
+    if (params.action === 'DISMISS') {
+      reqItem.status = 'DISMISSED';
+      reqItem.resolvedAt = Date.now();
+      reqItem.resolvedBy = params.actorId;
+      this.saveToDisk();
+      return { success: true, request: reqItem };
+    }
+
+    const targetEmail = (params.newEmail || reqItem.requestedNewEmail || '').trim().toLowerCase();
+    if (!targetEmail) {
+      return { success: false, error: 'Provide the new Gmail address to re-bind this Unique ID.' };
+    }
+
+    const bindRes = await this.adminChangeConnectedGmail({
+      identifier: reqItem.uniqueId,
+      newEmail: targetEmail,
+      actorId: params.actorId,
+      skipNetworkMx: params.skipNetworkMx
+    });
+    if (!bindRes.success) {
+      return { success: false, error: bindRes.error };
+    }
+
+    reqItem.status = 'RESOLVED';
+    reqItem.requestedNewEmail = targetEmail;
+    reqItem.resolvedAt = Date.now();
+    reqItem.resolvedBy = params.actorId;
+    this.saveToDisk();
+
+    return {
+      success: true,
+      request: reqItem,
+      user: bindRes.user,
+      notification: bindRes.notification
     };
   }
 

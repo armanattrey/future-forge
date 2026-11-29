@@ -489,6 +489,58 @@ async function runTestSuite() {
   const newPassCheck = testDb.authenticateUser(studentUniqueId, 'NewSecurePassword@2026');
   assert(!oldPassCheck.success && newPassCheck.success, 'Old password invalidated and new password authenticates cleanly');
 
+  // ------------------------------------------------------------------
+  // TEST 10: Self-Service Gmail Shift (With Access) & Admin Recovery (No Email Access)
+  // ------------------------------------------------------------------
+  console.log('\n🔬 TEST 10: Self-Service Gmail Shift & No-Email-Access Central Admin Recovery');
+  const shiftReq = await testDb.requestSelfGmailShift({
+    userId: studentUniqueId,
+    newEmail: 'meera.shifted@gmail.com',
+    skipNetworkMx: true
+  });
+  assert(
+    shiftReq.success &&
+      shiftReq.currentEmail === 'meera.verified@gmail.com' &&
+      Boolean(shiftReq.notification?.otpCode),
+    'Self-service Gmail shift sends authorization OTP to current connected Gmail'
+  );
+
+  const shiftConfirm = await testDb.confirmSelfGmailShift({
+    userId: studentUniqueId,
+    otp: shiftReq.notification!.otpCode!
+  });
+  assert(
+    shiftConfirm.success &&
+      shiftConfirm.user?.email === 'meera.shifted@gmail.com' &&
+      shiftConfirm.user?.emailVerified === false,
+    'Confirming current Gmail OTP shifts account to new Gmail and resets verification status'
+  );
+
+  const noAccessReq = testDb.submitGmailRecoveryRequest({
+    identifier: studentUniqueId,
+    requestedNewEmail: 'meera.adminfixed@gmail.com',
+    reason: 'Lost access to shifted Gmail'
+  });
+  assert(
+    noAccessReq.success &&
+      noAccessReq.request?.status === 'PENDING' &&
+      noAccessReq.request?.uniqueId === studentUniqueId,
+    'User without Gmail access submits recovery request queued for Central Admin'
+  );
+
+  const resolvedReq = await testDb.resolveGmailRecoveryRequest({
+    requestId: noAccessReq.request!.id,
+    action: 'RESOLVE',
+    actorId: 'admin-central',
+    skipNetworkMx: true
+  });
+  assert(
+    resolvedReq.success &&
+      resolvedReq.request?.status === 'RESOLVED' &&
+      resolvedReq.user?.email === 'meera.adminfixed@gmail.com',
+    'Central Admin resolves no-email-access request and re-binds new Gmail to Unique ID'
+  );
+
   // Clean up isolated temp DB
   try {
     if (fs.existsSync(tempDbPath)) fs.unlinkSync(tempDbPath);

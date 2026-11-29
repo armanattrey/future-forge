@@ -7,6 +7,7 @@ import {
   EmailNotificationLog,
   GoogleEmailCheckResult,
   MailGatewayStatus,
+  GmailRecoveryRequest,
   sha256
 } from '@edusync/shared';
 import { localDB } from './db';
@@ -575,6 +576,83 @@ export class AuthService {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-user-id': adminId },
       body: JSON.stringify(config)
+    });
+    return res.json();
+  }
+
+  public async requestSelfGmailShift(
+    userId: string,
+    newEmail: string
+  ): Promise<{
+    success: boolean;
+    currentEmail?: string;
+    targetEmail?: string;
+    deliveryMode?: 'LIVE_GMAIL_SMTP' | 'SANDBOX_OUTBOX';
+    sandboxPreview?: EmailNotificationLog;
+    error?: string;
+  }> {
+    const res = await networkManager.fetch('/api/auth/change-gmail/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
+      body: JSON.stringify({ userId, newEmail })
+    });
+    return res.json();
+  }
+
+  public async confirmSelfGmailShift(
+    userId: string,
+    otp: string
+  ): Promise<{
+    success: boolean;
+    user?: User;
+    deliveryMode?: 'LIVE_GMAIL_SMTP' | 'SANDBOX_OUTBOX';
+    sandboxPreview?: EmailNotificationLog;
+    error?: string;
+  }> {
+    const res = await networkManager.fetch('/api/auth/change-gmail/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
+      body: JSON.stringify({ userId, otp })
+    });
+    const data = await res.json();
+    if (data.success && Array.isArray(data.offlineVerifiers)) {
+      await localDB.saveUsers(data.offlineVerifiers);
+    }
+    return data;
+  }
+
+  public async submitGmailRecoveryRequest(payload: {
+    identifier: string;
+    requestedNewEmail?: string;
+    reason?: string;
+  }): Promise<{ success: boolean; request?: GmailRecoveryRequest; error?: string }> {
+    const res = await networkManager.fetch('/api/auth/gmail-recovery-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
+  }
+
+  public async getGmailRecoveryRequests(adminId: string): Promise<GmailRecoveryRequest[]> {
+    const res = await networkManager.fetch('/api/admin/gmail-recovery-requests', {
+      headers: { 'x-user-id': adminId }
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return data.requests || [];
+  }
+
+  public async resolveGmailRecoveryRequest(
+    adminId: string,
+    requestId: string,
+    action: 'RESOLVE' | 'DISMISS',
+    newEmail?: string
+  ): Promise<{ success: boolean; request?: GmailRecoveryRequest; user?: User; error?: string }> {
+    const res = await networkManager.fetch(`/api/admin/gmail-recovery-requests/${requestId}/resolve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-user-id': adminId },
+      body: JSON.stringify({ action, newEmail })
     });
     return res.json();
   }

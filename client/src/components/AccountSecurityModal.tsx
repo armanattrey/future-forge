@@ -11,7 +11,9 @@ import {
   AlertCircle,
   Lock,
   Send,
-  KeyRound
+  KeyRound,
+  ArrowRightLeft,
+  LifeBuoy
 } from 'lucide-react';
 
 interface AccountSecurityModalProps {
@@ -31,6 +33,15 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
   const [sandboxOtpNotice, setSandboxOtpNotice] = useState<EmailNotificationLog | null>(null);
   const [googleIdToken, setGoogleIdToken] = useState('');
 
+  // Shift Gmail (user HAS access to current Gmail) vs "Don't have email access -> Central Admin"
+  const [noEmailAccessMode, setNoEmailAccessMode] = useState(false);
+  const [shiftNewEmail, setShiftNewEmail] = useState('');
+  const [shiftAuthOtp, setShiftAuthOtp] = useState('');
+  const [shiftPending, setShiftPending] = useState(false);
+  const [shiftSandboxOtp, setShiftSandboxOtp] = useState<EmailNotificationLog | null>(null);
+  const [recoveryNewEmail, setRecoveryNewEmail] = useState('');
+  const [recoveryReason, setRecoveryReason] = useState('');
+
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -44,8 +55,12 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
     if (!isOpen) return;
     setStatusMsg(null);
     setSandboxOtpNotice(null);
+    setShiftSandboxOtp(null);
+    setShiftPending(false);
+    setNoEmailAccessMode(false);
     setPwdNotice(null);
-    networkManager.fetch('/api/auth/mail-status')
+    networkManager
+      .fetch('/api/auth/mail-status')
       .then(r => (r.ok ? r.json() : { googleClientId: null }))
       .then(d => setGoogleClientId(d.googleClientId || null))
       .catch(() => setGoogleClientId(null));
@@ -90,6 +105,85 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
       setVerifyOtp('');
       setSandboxOtpNotice(null);
       setStatusMsg({ type: 'success', text: `Gmail ${res.user.email} is now verified!` });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRequestSelfGmailShift = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!shiftNewEmail.trim()) return;
+    setBusy(true);
+    setStatusMsg(null);
+    try {
+      const res = await authService.requestSelfGmailShift(currentUser.id, shiftNewEmail.trim());
+      if (!res.success) {
+        setStatusMsg({ type: 'error', text: res.error || 'Could not start Gmail shift.' });
+        return;
+      }
+      setShiftPending(true);
+      setShiftSandboxOtp(res.sandboxPreview || null);
+      setStatusMsg({
+        type: 'success',
+        text: `Authorization code sent to your current Gmail (${res.currentEmail}). Enter it below to shift to ${res.targetEmail}.`
+      });
+    } catch (err: any) {
+      setStatusMsg({ type: 'error', text: err?.message || 'Connect online to authorize a Gmail shift.' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleConfirmSelfGmailShift = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!shiftAuthOtp.trim()) return;
+    setBusy(true);
+    setStatusMsg(null);
+    try {
+      const res = await authService.confirmSelfGmailShift(currentUser.id, shiftAuthOtp.trim());
+      if (!res.success || !res.user) {
+        setStatusMsg({ type: 'error', text: res.error || 'Invalid authorization code.' });
+        return;
+      }
+      authService.saveSessionUser(res.user);
+      onUserUpdated(res.user);
+      setShiftPending(false);
+      setShiftNewEmail('');
+      setShiftAuthOtp('');
+      setShiftSandboxOtp(null);
+      setSandboxOtpNotice(res.sandboxPreview || null);
+      setStatusMsg({
+        type: 'success',
+        text: `Shifted connected Gmail to ${res.user.email}. Enter the new verification code above to mark it Google Verified.`
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSubmitNoEmailAccess = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setStatusMsg(null);
+    try {
+      const res = await authService.submitGmailRecoveryRequest({
+        identifier: currentUser.uniqueId,
+        requestedNewEmail: recoveryNewEmail.trim() || undefined,
+        reason: recoveryReason.trim() || 'No access to current Gmail; requesting Central Admin re-binding.'
+      });
+      if (!res.success) {
+        setStatusMsg({ type: 'error', text: res.error || 'Could not submit request to Central Admin.' });
+        return;
+      }
+      setRecoveryNewEmail('');
+      setRecoveryReason('');
+      setNoEmailAccessMode(false);
+      setStatusMsg({
+        type: 'success',
+        text: `Request (${res.request?.id}) sent to Central Administration for Unique ID ${currentUser.uniqueId}. Only Central Admin can change Gmail without current email access.`
+      });
+    } catch (err: any) {
+      setStatusMsg({ type: 'error', text: err?.message || 'Connect online to notify Central Admin.' });
     } finally {
       setBusy(false);
     }
@@ -157,7 +251,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
             <div>
               <h3 className="text-sm font-black text-slate-900">Account Identity & Gmail Verification</h3>
               <p className="text-[11px] text-slate-500">
-                Manage your Unique ID, Google email verification & password
+                Manage your Unique ID, shift Gmail, or request Central Admin help
               </p>
             </div>
           </div>
@@ -166,7 +260,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-5 text-xs">
+        <div className="p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
           {statusMsg && (
             <div
               className={`p-3 rounded-xl border font-semibold flex items-center gap-2 ${
@@ -185,7 +279,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
           )}
 
           {/* Identity Summary */}
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-slate-500 font-semibold flex items-center gap-1.5">
                 <Fingerprint className="w-3.5 h-3.5 text-indigo-700" />
@@ -213,10 +307,6 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                 )}
               </div>
             </div>
-            <p className="text-[11px] text-slate-500">
-              Your Unique ID is permanent. To change the connected Gmail address linked to{' '}
-              <span className="font-mono font-semibold">{currentUser.uniqueId}</span>, contact Central Administration.
-            </p>
           </div>
 
           {/* Verify Gmail Section */}
@@ -284,6 +374,105 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                     Verify via Google
                   </button>
                 </div>
+              </form>
+            )}
+          </div>
+
+          {/* Shift to Another Gmail vs Don't Have Email Access -> Central Admin */}
+          <div className="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/30 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                <ArrowRightLeft className="w-4 h-4 text-indigo-700" />
+                <span>Shift Connected Gmail</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setNoEmailAccessMode(v => !v)}
+                className="text-[11px] font-bold text-rose-700 hover:text-rose-900 hover:underline flex items-center gap-1"
+              >
+                <LifeBuoy className="w-3.5 h-3.5" />
+                <span>{noEmailAccessMode ? 'Back to Self-Shift' : "Don't have email access? → Central Admin"}</span>
+              </button>
+            </div>
+
+            {!noEmailAccessMode ? (
+              !shiftPending ? (
+                <form onSubmit={handleRequestSelfGmailShift} className="space-y-2">
+                  <p className="text-[11px] text-slate-600">
+                    If you have access to <span className="font-mono font-bold">{currentUser.email}</span>, we will send a 6-digit authorization code there so you can shift to another Google/Gmail account.
+                  </p>
+                  <div className="flex gap-2">
+                    <input
+                      type="email"
+                      value={shiftNewEmail}
+                      onChange={e => setShiftNewEmail(e.target.value)}
+                      placeholder="New Gmail address (e.g. new.email@gmail.com)"
+                      className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 font-mono text-xs"
+                      required
+                    />
+                    <button
+                      type="submit"
+                      disabled={busy}
+                      className="px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-xs"
+                    >
+                      Send Auth Code
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <form onSubmit={handleConfirmSelfGmailShift} className="space-y-2">
+                  {shiftSandboxOtp?.otpCode && (
+                    <div className="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 text-[11px]">
+                      Sandbox Auth OTP (sent to {currentUser.email}):{' '}
+                      <strong className="font-mono select-all">{shiftSandboxOtp.otpCode}</strong>
+                    </div>
+                  )}
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={shiftAuthOtp}
+                      onChange={e => setShiftAuthOtp(e.target.value)}
+                      placeholder="6-digit code from current Gmail"
+                      className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 font-mono text-xs"
+                      required
+                    />
+                    <button
+                      type="submit"
+                      disabled={busy}
+                      className="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs"
+                    >
+                      Confirm Shift
+                    </button>
+                  </div>
+                </form>
+              )
+            ) : (
+              <form onSubmit={handleSubmitNoEmailAccess} className="space-y-2.5 bg-white p-3 rounded-xl border border-rose-200">
+                <p className="text-[11px] text-rose-900 font-semibold">
+                  No access to <span className="font-mono">{currentUser.email}</span>? Only Central Administration can re-bind a new Gmail to Unique ID{' '}
+                  <span className="font-mono">{currentUser.uniqueId}</span>.
+                </p>
+                <input
+                  type="email"
+                  value={recoveryNewEmail}
+                  onChange={e => setRecoveryNewEmail(e.target.value)}
+                  placeholder="Preferred new Gmail (optional)"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 font-mono text-xs"
+                />
+                <input
+                  type="text"
+                  value={recoveryReason}
+                  onChange={e => setRecoveryReason(e.target.value)}
+                  placeholder="Reason (e.g. Lost old phone / locked out of Gmail)"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs"
+                />
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="w-full py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs"
+                >
+                  Request Central Admin Gmail Re-bind
+                </button>
               </form>
             )}
           </div>

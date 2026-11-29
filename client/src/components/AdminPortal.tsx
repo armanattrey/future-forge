@@ -5,7 +5,8 @@ import {
   UserAccessibility,
   EmailNotificationLog,
   GoogleEmailCheckResult,
-  MailGatewayStatus
+  MailGatewayStatus,
+  GmailRecoveryRequest
 } from '@edusync/shared';
 import { authService } from '../services/auth';
 import {
@@ -105,6 +106,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ currentUser, onUserUpd
   // Mail Gateway & Outbox Logs State
   const [mailStatus, setMailStatus] = useState<MailGatewayStatus | null>(null);
   const [notifications, setNotifications] = useState<EmailNotificationLog[]>([]);
+  const [recoveryRequests, setRecoveryRequests] = useState<GmailRecoveryRequest[]>([]);
+  const [recoveryTargetEmails, setRecoveryTargetEmails] = useState<Record<string, string>>({});
   const [smtpUser, setSmtpUser] = useState('');
   const [smtpPass, setSmtpPass] = useState('');
   const [googleClientId, setGoogleClientId] = useState('');
@@ -112,6 +115,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ currentUser, onUserUpd
   useEffect(() => {
     loadUsers();
     loadMailGateway();
+    loadRecoveryRequests();
   }, [currentUser.id]);
 
   const showNotice = (text: string, type: 'success' | 'error' = 'success') => {
@@ -139,6 +143,34 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ currentUser, onUserUpd
     } catch {
       // Offline mode
     }
+  };
+
+  const loadRecoveryRequests = async () => {
+    try {
+      const reqs = await authService.getGmailRecoveryRequests(currentUser.id);
+      setRecoveryRequests(reqs);
+    } catch {
+      // Offline mode
+    }
+  };
+
+  const handleResolveRecovery = async (req: GmailRecoveryRequest, action: 'RESOLVE' | 'DISMISS') => {
+    const chosenEmail = (recoveryTargetEmails[req.id] ?? req.requestedNewEmail ?? '').trim();
+    const res = await authService.resolveGmailRecoveryRequest(currentUser.id, req.id, action, chosenEmail);
+    if (!res.success) {
+      showNotice(res.error || 'Could not resolve recovery request.', 'error');
+      return;
+    }
+    setRecoveryRequests(prev => prev.map(item => (item.id === req.id && res.request ? res.request : item)));
+    if (res.user) {
+      setUsers(prev => prev.map(u => (u.id === res.user!.id ? res.user! : u)));
+    }
+    showNotice(
+      action === 'RESOLVE'
+        ? `Rebound ${req.uniqueId} to ${chosenEmail} and dispatched verification code.`
+        : `Dismissed recovery request for ${req.uniqueId}.`
+    );
+    loadMailGateway();
   };
 
   const handleRoleChange = (role: 'student' | 'instructor') => {
@@ -456,6 +488,74 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ currentUser, onUserUpd
 
       {activeSection === 'DIRECTORY' ? (
         <>
+          {/* Pending "Don't have email access -> Central Admin" Requests */}
+          {recoveryRequests.some(r => r.status === 'PENDING') && (
+            <div className="bg-rose-50 border border-rose-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-sm font-bold text-rose-950 flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-600" />
+                    <span>Gmail Access-Loss Requests (Requires Central Admin)</span>
+                  </h2>
+                  <p className="text-[11px] text-rose-800">
+                    Users without access to their old Gmail requested a Unique ID Gmail re-bind.
+                  </p>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-950 text-[10px] font-bold">
+                  {recoveryRequests.filter(r => r.status === 'PENDING').length} Pending
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                {recoveryRequests
+                  .filter(r => r.status === 'PENDING')
+                  .map(req => (
+                    <div
+                      key={req.id}
+                      className="bg-white border border-rose-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono font-bold bg-slate-900 text-white px-2 py-0.5 rounded text-[10px]">
+                            {req.uniqueId}
+                          </span>
+                          <span className="font-bold text-slate-900">{req.userName}</span>
+                          <span className="text-[10px] text-slate-500 font-mono">Old: {req.currentEmail}</span>
+                        </div>
+                        <div className="text-[11px] text-slate-600">{req.reason}</div>
+                      </div>
+
+                      <div className="flex items-center gap-2 flex-1 min-w-[260px] justify-end">
+                        <input
+                          type="email"
+                          value={recoveryTargetEmails[req.id] ?? req.requestedNewEmail ?? ''}
+                          onChange={e =>
+                            setRecoveryTargetEmails(prev => ({ ...prev, [req.id]: e.target.value }))
+                          }
+                          placeholder="Verified new @gmail.com"
+                          className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono text-xs w-56"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleResolveRecovery(req, 'RESOLVE')}
+                          className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px]"
+                        >
+                          Approve & Rebind
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleResolveRecovery(req, 'DISMISS')}
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]"
+                        >
+                          Dismiss
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
+
           {/* Quick Manage by Individual Unique ID Bar */}
           <form
             onSubmit={handleQuickChangeGmailByUniqueId}

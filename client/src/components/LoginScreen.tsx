@@ -17,14 +17,15 @@ import {
   ArrowLeft,
   CheckCircle2,
   Send,
-  Fingerprint
+  Fingerprint,
+  LifeBuoy
 } from 'lucide-react';
 
 interface LoginScreenProps {
   onLoginSuccess: (user: User) => void;
 }
 
-type AuthScreenMode = 'LOGIN' | 'FORGOT_REQUEST' | 'FORGOT_CONFIRM' | 'FORGOT_DONE';
+type AuthScreenMode = 'LOGIN' | 'FORGOT_REQUEST' | 'FORGOT_CONFIRM' | 'FORGOT_DONE' | 'NO_EMAIL_ACCESS';
 
 export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const [mode, setMode] = useState<AuthScreenMode>('LOGIN');
@@ -46,6 +47,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
     sandboxPreview?: EmailNotificationLog;
   } | null>(null);
   const [resetNotice, setResetNotice] = useState<EmailNotificationLog | null>(null);
+  const [noAccessUniqueId, setNoAccessUniqueId] = useState('');
+  const [noAccessNewEmail, setNoAccessNewEmail] = useState('');
+  const [noAccessReason, setNoAccessReason] = useState('');
+  const [noAccessSubmitted, setNoAccessSubmitted] = useState<string | null>(null);
 
   const isOnline = networkManager.isOnline();
 
@@ -354,6 +359,119 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{loading ? 'Dispatching Code...' : 'Send Reset OTP to Gmail'}</span>
+                </button>
+              </div>
+
+              <div className="pt-3 border-t border-slate-100 text-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    setNoAccessSubmitted(null);
+                    setNoAccessUniqueId(resetIdentifier);
+                    setMode('NO_EMAIL_ACCESS');
+                  }}
+                  className="text-[11px] font-bold text-rose-700 hover:text-rose-900 hover:underline inline-flex items-center gap-1.5"
+                >
+                  <LifeBuoy className="w-3.5 h-3.5" />
+                  <span>Don&apos;t have email access? → Contact Central Admin</span>
+                </button>
+              </div>
+            </form>
+          )}
+
+          {mode === 'NO_EMAIL_ACCESS' && (
+            <form
+              onSubmit={async e => {
+                e.preventDefault();
+                setError(null);
+                if (!isOnline) {
+                  setError('Submitting a Central Admin recovery request requires connectivity.');
+                  return;
+                }
+                setLoading(true);
+                try {
+                  const res = await authService.submitGmailRecoveryRequest({
+                    identifier: noAccessUniqueId.trim(),
+                    requestedNewEmail: noAccessNewEmail.trim() || undefined,
+                    reason: noAccessReason.trim() || 'Lost access to current Gmail; requesting Central Admin re-bind.'
+                  });
+                  if (!res.success) {
+                    setError(res.error || 'Could not submit recovery request.');
+                    return;
+                  }
+                  setNoAccessSubmitted(
+                    `Request ${res.request?.id} queued for Central Administration (${res.request?.uniqueId}). Once Central Admin approves and re-binds your Gmail, you can reset your password.`
+                  );
+                } finally {
+                  setLoading(false);
+                }
+              }}
+              className="space-y-3.5 text-xs"
+            >
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-[11px] leading-relaxed">
+                <strong>No access to your current Gmail?</strong> Only <strong>Central Administration</strong> can re-bind a new Gmail to your Individual Unique ID when you cannot receive OTPs on the old email.
+              </div>
+
+              {noAccessSubmitted && (
+                <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-semibold">
+                  {noAccessSubmitted}
+                </div>
+              )}
+
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">Your Individual Unique ID</label>
+                <input
+                  type="text"
+                  value={noAccessUniqueId}
+                  onChange={e => setNoAccessUniqueId(e.target.value)}
+                  placeholder="e.g. EDU-STU-2026-001"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-mono"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">New Gmail You Want Linked</label>
+                <input
+                  type="email"
+                  value={noAccessNewEmail}
+                  onChange={e => setNoAccessNewEmail(e.target.value)}
+                  placeholder="your.new.account@gmail.com"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-mono"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">Reason (Optional)</label>
+                <input
+                  type="text"
+                  value={noAccessReason}
+                  onChange={e => setNoAccessReason(e.target.value)}
+                  placeholder="e.g. Lost access to old phone / Gmail"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    setMode('LOGIN');
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-1.5"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex-1 py-2.5 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-xl shadow-sm"
+                >
+                  {loading ? 'Sending Request...' : 'Send Request to Central Admin'}
                 </button>
               </div>
             </form>

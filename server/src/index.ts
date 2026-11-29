@@ -292,6 +292,87 @@ app.post('/api/auth/verify-email/google', async (req, res) => {
   res.json({ success: true, user: result.user, verifier: result.verifier });
 });
 
+app.post('/api/auth/change-gmail/request', async (req, res) => {
+  const { userId, newEmail } = req.body || {};
+  const actorId = String(userId || req.headers['x-user-id'] || '');
+  if (!actorId || !newEmail) {
+    return res.status(400).json({ success: false, error: 'User ID and new Gmail address are required.' });
+  }
+
+  const result = await db.requestSelfGmailShift({ userId: actorId, newEmail });
+  if (!result.success) {
+    return res.status(400).json({ success: false, googleCheck: result.googleCheck, error: result.error });
+  }
+
+  const isSandbox = result.notification?.deliveryMode !== 'LIVE_GMAIL_SMTP';
+  res.json({
+    success: true,
+    currentEmail: result.currentEmail,
+    targetEmail: result.targetEmail,
+    googleCheck: result.googleCheck,
+    deliveryMode: result.notification?.deliveryMode,
+    sandboxPreview: isSandbox ? result.notification : undefined
+  });
+});
+
+app.post('/api/auth/change-gmail/confirm', async (req, res) => {
+  const { userId, otp } = req.body || {};
+  const actorId = String(userId || req.headers['x-user-id'] || '');
+  if (!actorId || !otp) {
+    return res.status(400).json({ success: false, error: 'User ID and authorization code are required.' });
+  }
+
+  const result = await db.confirmSelfGmailShift({ userId: actorId, otp });
+  if (!result.success) {
+    return res.status(400).json({ success: false, error: result.error });
+  }
+
+  const isSandbox = result.notification?.deliveryMode !== 'LIVE_GMAIL_SMTP';
+  res.json({
+    success: true,
+    user: result.user,
+    offlineVerifiers: result.offlineVerifiers,
+    deliveryMode: result.notification?.deliveryMode,
+    sandboxPreview: isSandbox ? result.notification : undefined
+  });
+});
+
+app.post('/api/auth/gmail-recovery-request', (req, res) => {
+  const { identifier, requestedNewEmail, reason } = req.body || {};
+  if (!identifier) {
+    return res.status(400).json({ success: false, error: 'Unique ID or connected email is required.' });
+  }
+  const result = db.submitGmailRecoveryRequest({ identifier, requestedNewEmail, reason });
+  if (!result.success) {
+    return res.status(404).json({ success: false, error: result.error });
+  }
+  res.status(201).json({ success: true, request: result.request });
+});
+
+app.get('/api/admin/gmail-recovery-requests', requireAdmin, (req, res) => {
+  res.json({ requests: db.getGmailRecoveryRequests() });
+});
+
+app.post('/api/admin/gmail-recovery-requests/:id/resolve', requireAdmin, async (req, res) => {
+  const { action, newEmail } = req.body || {};
+  const actorId = String(req.headers['x-user-id'] || 'admin-central');
+  const result = await db.resolveGmailRecoveryRequest({
+    requestId: req.params.id,
+    action: action === 'DISMISS' ? 'DISMISS' : 'RESOLVE',
+    newEmail,
+    actorId
+  });
+  if (!result.success) {
+    return res.status(400).json({ success: false, error: result.error });
+  }
+  res.json({
+    success: true,
+    request: result.request,
+    user: result.user,
+    notification: result.notification
+  });
+});
+
 app.get('/api/admin/users', requireAdmin, (req, res) => {
   const users = db.getUsers();
   res.json({ users, offlineVerifiers: db.getOfflineAuthDirectory() });

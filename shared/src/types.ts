@@ -75,6 +75,21 @@ export interface MailGatewayStatus {
   googleClientIdConfigured: boolean;
 }
 
+export interface GmailRecoveryRequest {
+  id: string;
+  userId: string;
+  uniqueId: string;
+  userName: string;
+  role: UserRole;
+  currentEmail: string;
+  requestedNewEmail?: string;
+  reason: string;
+  status: 'PENDING' | 'RESOLVED' | 'DISMISSED';
+  createdAt: number;
+  resolvedAt?: number;
+  resolvedBy?: string;
+}
+
 export interface LessonResource {
   id: string;
   title: string;
