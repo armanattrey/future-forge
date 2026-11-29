@@ -4,7 +4,9 @@
  * Zero simulation - 100% real automated detection.
  */
 
+export type ConnectionState = 'ONLINE' | 'WAKING' | 'OFFLINE';
 type NetworkListener = (isOnline: boolean) => void;
+type StateListener = (state: ConnectionState) => void;
 
 const BASE_URL = (import.meta as any).env?.BASE_URL || '/';
 const API_BASE_URL = String((import.meta as any).env?.VITE_API_BASE_URL || '')
@@ -13,8 +15,16 @@ const API_BASE_URL = String((import.meta as any).env?.VITE_API_BASE_URL || '')
 
 export class RealNetworkManager {
   private online: boolean = typeof navigator !== 'undefined' ? navigator.onLine : true;
+  private state: ConnectionState =
+    typeof navigator !== 'undefined' && !navigator.onLine
+      ? 'OFFLINE'
+      : API_BASE_URL
+      ? 'WAKING'
+      : 'ONLINE';
   private listeners: Set<NetworkListener> = new Set();
+  private stateListeners: Set<StateListener> = new Set();
   private pingInterval: any = null;
+  private firstOnlineAt: number = Date.now();
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -26,7 +36,7 @@ export class RealNetworkManager {
         }
       });
 
-      // Verify immediately on load (so static hosting such as GitHub Pages transitions cleanly to Offline Engine)
+      // Verify immediately on load (wakes remote Render backend if sleeping)
       this.checkConnectivity();
       // Fixed 5-second interval heartbeat to detect when internet/backend comes back mid-work
       this.pingInterval = setInterval(() => this.checkConnectivity(), 5000);
@@ -35,6 +45,10 @@ export class RealNetworkManager {
 
   public isOnline(): boolean {
     return this.online;
+  }
+
+  public getState(): ConnectionState {
+    return this.state;
   }
 
   public resolveApiUrl(url: string): string {
@@ -60,28 +74,47 @@ export class RealNetworkManager {
     return () => this.listeners.delete(listener);
   }
 
+  public subscribeState(listener: StateListener): () => void {
+    this.stateListeners.add(listener);
+    listener(this.state);
+    return () => this.stateListeners.delete(listener);
+  }
+
+  private setStatus(nextOnline: boolean, nextState: ConnectionState) {
+    const onlineChanged = this.online !== nextOnline;
+    const stateChanged = this.state !== nextState;
+    this.online = nextOnline;
+    this.state = nextState;
+    if (onlineChanged) {
+      this.listeners.forEach(fn => fn(this.online));
+    }
+    if (stateChanged) {
+      this.stateListeners.forEach(fn => fn(this.state));
+    }
+  }
+
   private handleNetworkEvent(status: boolean) {
-    if (this.online !== status) {
-      this.online = status;
-      this.notify();
+    if (!status) {
+      this.setStatus(false, 'OFFLINE');
+      return;
     }
-    if (status) {
-      this.checkConnectivity();
+    this.firstOnlineAt = Date.now();
+    if (API_BASE_URL && !this.online) {
+      this.setStatus(false, 'WAKING');
     }
+    this.checkConnectivity();
   }
 
   private async checkConnectivity() {
     if (!navigator.onLine) {
-      if (this.online) {
-        this.online = false;
-        this.notify();
-      }
+      this.setStatus(false, 'OFFLINE');
       return;
     }
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const timeoutMs = API_BASE_URL ? 4500 : 2500;
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
       const healthUrl = this.resolveApiUrl('/api/health');
       const res = await fetch(healthUrl, {
@@ -93,20 +126,17 @@ export class RealNetworkManager {
 
       const contentType = res.headers.get('content-type') || '';
       const reachable = res.ok && contentType.includes('application/json');
-      if (this.online !== reachable) {
-        this.online = reachable;
-        this.notify();
+      if (reachable) {
+        this.setStatus(true, 'ONLINE');
+      } else if (API_BASE_URL && Date.now() - this.firstOnlineAt < 65000 && res.status >= 500) {
+        this.setStatus(false, 'WAKING');
+      } else {
+        this.setStatus(false, 'OFFLINE');
       }
     } catch {
-      if (this.online) {
-        this.online = false;
-        this.notify();
-      }
+      const withinColdStartWindow = API_BASE_URL && navigator.onLine && Date.now() - this.firstOnlineAt < 65000;
+      this.setStatus(false, withinColdStartWindow ? 'WAKING' : 'OFFLINE');
     }
-  }
-
-  private notify() {
-    this.listeners.forEach(fn => fn(this.online));
   }
 
   /**

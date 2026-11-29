@@ -131,6 +131,34 @@ export class EduSyncDatabase {
     } catch (e) {
       console.error('Failed to persist database to disk:', e);
     }
+
+    if (postgresService.isConnected()) {
+      postgresService.saveStateSnapshot('primary_ledger', this.data).catch(console.error);
+    }
+  }
+
+  public async hydrateFromPostgres(): Promise<boolean> {
+    if (!postgresService.isConnected()) return false;
+    const saved = await postgresService.loadStateSnapshot<DatabaseSchema>('primary_ledger');
+    if (saved && saved.users && Object.keys(saved.users).length > 0) {
+      this.data = {
+        ...this.data,
+        ...saved,
+        users: { ...this.data.users, ...saved.users }
+      };
+      this.initSeedData();
+      this.crdtInstances = {};
+      console.log(
+        `[PostgreSQL] Hydrated ${Object.keys(this.data.users).length} users and ${this.data.auditChain.length} audit blocks from cloud snapshot.`
+      );
+      return true;
+    }
+    // First-boot seed into PostgreSQL
+    await postgresService.saveStateSnapshot('primary_ledger', this.data);
+    for (const u of Object.values(this.data.users)) {
+      await postgresService.saveUser(u);
+    }
+    return false;
   }
 
   private initSeedData(): void {
@@ -839,7 +867,7 @@ export class EduSyncDatabase {
     return {
       success: true,
       user: this.sanitizeUser(account),
-      offlineVerifiers: this.getOfflineAuthDirectory()
+      offlineVerifiers: account.role === 'admin' ? this.getOfflineAuthDirectory() : [account]
     };
   }
 

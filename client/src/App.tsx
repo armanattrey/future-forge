@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { networkManager } from './services/network';
+import { networkManager, ConnectionState } from './services/network';
 import { syncEngine } from './services/syncEngine';
 import { localDB } from './services/db';
 import { authService } from './services/auth';
@@ -79,11 +79,13 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const [isOnline, setIsOnline] = useState<boolean>(networkManager.isOnline());
+  const [connState, setConnState] = useState<ConnectionState>(networkManager.getState());
   const [queue, setQueue] = useState<SyncQueueItem[]>([]);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
   useEffect(() => {
     const unsubNet = networkManager.subscribe(status => setIsOnline(status));
+    const unsubConnState = networkManager.subscribeState(s => setConnState(s));
     const unsubSync = syncEngine.subscribe((q, syncing) => {
       setQueue(q);
       setIsSyncing(syncing);
@@ -121,6 +123,7 @@ export function App() {
 
     return () => {
       unsubNet();
+      unsubConnState();
       unsubSync();
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -503,11 +506,15 @@ export function App() {
                     ? 'bg-blue-50 text-blue-700 border-blue-200'
                     : isOnline
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : connState === 'WAKING'
+                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
                     : 'bg-amber-50 text-amber-700 border-amber-200'
                 }`}
                 title={
                   isOnline
                     ? 'Online: Automatic continuous replication active'
+                    : connState === 'WAKING'
+                    ? 'Waking cloud backend (~20-40s cold start) — offline workspace active'
                     : 'Offline: Local IndexedDB durable outbox active'
                 }
               >
@@ -520,6 +527,11 @@ export function App() {
                   <>
                     <Wifi className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Synced</span>
+                  </>
+                ) : connState === 'WAKING' ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 text-indigo-600 animate-spin" />
+                    <span>Waking Node...</span>
                   </>
                 ) : (
                   <>

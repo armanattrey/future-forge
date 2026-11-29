@@ -244,38 +244,48 @@ export class MailService {
     };
 
     if (this.config.smtpUser && this.config.smtpPass) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: this.config.smtpHost || 'smtp.gmail.com',
-          port: this.config.smtpPort || 465,
-          secure: (this.config.smtpPort || 465) === 465,
-          auth: {
-            user: this.config.smtpUser,
-            pass: this.config.smtpPass
-          }
-        });
+      const host = this.config.smtpHost || 'smtp.gmail.com';
+      const primaryPort = this.config.smtpPort || 465;
+      const portsToTry = primaryPort === 465 ? [465, 587] : [primaryPort];
+      let lastError: any = null;
 
-        await transporter.sendMail({
-          from: `"EduSync Security" <${this.config.smtpUser}>`,
-          to: params.recipientEmail,
-          subject: params.subject,
-          text: params.textBody,
-          html: params.htmlBody || `<p>${params.textBody.replace(/\n/g, '<br/>')}</p>`
-        });
+      for (const port of portsToTry) {
+        try {
+          const transporter = nodemailer.createTransport({
+            host,
+            port,
+            secure: port === 465,
+            connectionTimeout: 8000,
+            auth: {
+              user: this.config.smtpUser,
+              pass: this.config.smtpPass
+            }
+          });
 
-        return {
-          ...baseLog,
-          deliveryMode: 'LIVE_GMAIL_SMTP',
-          delivered: true
-        };
-      } catch (err: any) {
-        return {
-          ...baseLog,
-          deliveryMode: 'SANDBOX_OUTBOX',
-          delivered: false,
-          error: `Gmail SMTP delivery failed (${err?.message || 'SMTP error'}); captured in Local Outbox.`
-        };
+          await transporter.sendMail({
+            from: `"EduSync Security" <${this.config.smtpUser}>`,
+            to: params.recipientEmail,
+            subject: params.subject,
+            text: params.textBody,
+            html: params.htmlBody || `<p>${params.textBody.replace(/\n/g, '<br/>')}</p>`
+          });
+
+          return {
+            ...baseLog,
+            deliveryMode: 'LIVE_GMAIL_SMTP',
+            delivered: true
+          };
+        } catch (err: any) {
+          lastError = err;
+        }
       }
+
+      return {
+        ...baseLog,
+        deliveryMode: 'SANDBOX_OUTBOX',
+        delivered: false,
+        error: `Gmail SMTP delivery failed (${lastError?.message || 'SMTP error'}); captured in Local Outbox.`
+      };
     }
 
     return baseLog;

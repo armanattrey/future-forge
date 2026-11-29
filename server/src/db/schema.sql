@@ -129,6 +129,13 @@ CREATE TABLE IF NOT EXISTS audit_ledger (
   hash VARCHAR(64) NOT NULL
 );
 
+-- 7. Full Durable Ledger Snapshot (for seamless Render / cloud restarts)
+CREATE TABLE IF NOT EXISTS edusync_state_snapshots (
+  key VARCHAR(64) PRIMARY KEY,
+  payload JSONB NOT NULL,
+  updated_at BIGINT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_ledger_action 
 ON audit_ledger (action);
 

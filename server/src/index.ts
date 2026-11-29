@@ -22,7 +22,24 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
-app.use(cors());
+const allowedOrigins = (
+  process.env.ALLOWED_ORIGINS ||
+  'https://armanattrey.github.io,http://localhost:3000,http://localhost:4000,http://localhost:4001'
+)
+  .split(',')
+  .map(s => s.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+    }
+  })
+);
 app.use(express.json({ limit: '50mb' }));
 
 // Serve built frontend assets if available
@@ -976,6 +993,7 @@ const PORT = process.env.PORT || 4000;
 async function bootstrap() {
   // Connect to PostgreSQL and Redis
   await postgresService.init();
+  await db.hydrateFromPostgres();
   await redisService.init();
 
   server.listen(PORT, () => {

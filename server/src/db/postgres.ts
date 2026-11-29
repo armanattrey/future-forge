@@ -15,10 +15,16 @@ export class PostgresService {
       process.env.DATABASE_URL ||
       `postgresql://${process.env.PGUSER || 'postgres'}:${process.env.PGPASSWORD || 'postgres'}@${process.env.PGHOST || 'localhost'}:${process.env.PGPORT || '5432'}/${process.env.PGDATABASE || 'edusync'}`;
 
+    const useSsl =
+      connectionString.includes('sslmode=require') ||
+      connectionString.includes('render.com') ||
+      process.env.PGSSL === 'true';
+
     try {
       this.pool = new Pool({
         connectionString,
-        connectionTimeoutMillis: 2000,
+        ssl: useSsl ? { rejectUnauthorized: false } : undefined,
+        connectionTimeoutMillis: 3000,
         idleTimeoutMillis: 10000,
         max: 10
       });
@@ -299,6 +305,39 @@ export class PostgresService {
       ]);
     } catch (err: any) {
       console.error('[PostgreSQL] Error recording audit block:', err.message);
+    }
+  }
+
+  // --- Durable Full-State Snapshot Sync ---
+  async saveStateSnapshot(key: string, payload: unknown): Promise<void> {
+    if (!this.pool || !this.connected) return;
+    try {
+      await this.pool.query(
+        `INSERT INTO edusync_state_snapshots (key, payload, updated_at)
+         VALUES ($1, $2::jsonb, $3)
+         ON CONFLICT (key) DO UPDATE SET
+           payload = EXCLUDED.payload,
+           updated_at = EXCLUDED.updated_at`,
+        [key, JSON.stringify(payload), Date.now()]
+      );
+    } catch (err: any) {
+      console.error('[PostgreSQL] Error saving state snapshot:', err.message);
+    }
+  }
+
+  async loadStateSnapshot<T = any>(key: string): Promise<T | null> {
+    if (!this.pool || !this.connected) return null;
+    try {
+      const res = await this.pool.query(
+        'SELECT payload FROM edusync_state_snapshots WHERE key = $1 LIMIT 1',
+        [key]
+      );
+      if (res.rows.length === 0) return null;
+      const raw = res.rows[0].payload;
+      return (typeof raw === 'string' ? JSON.parse(raw) : raw) as T;
+    } catch (err: any) {
+      console.error('[PostgreSQL] Error loading state snapshot:', err.message);
+      return null;
     }
   }
 
